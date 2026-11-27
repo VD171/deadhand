@@ -17,4 +17,4 @@ tags:
   - wipe
   - anti-forensics
 release:
-  assetPattern: "deadhand.zip"
+  assetPattern: "deadhand-*.zip"
