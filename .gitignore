@@ -1,0 +1,6 @@
+CLAUDE.md
+.docs/
+*.zip
+*.sha256
+__pycache__/
+*.pyc

@@ -1,3 +1,11 @@
+###### v0.3.1
+
+- Fleet standardization pass: 21-language READMEs with a language switcher, a
+  full top banner and a See-also section, the canonical contact banner, and the
+  full contact-chain banner on every source file.
+- Release asset renamed to `deadhand-<version>.zip`.
+- No change to the wipe logic.
+
 ###### v0.3.0
 
 - **Trigger changed to a hold-combo: HOLD Volume-Down + Volume-Up together for

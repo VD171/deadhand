@@ -1,3 +1,35 @@
+<!--
+  ======================================================================
+   DEADHAND  ::  panic wipe
+   Crypto-shred of the FBE keys + factory reset on a configurable key-hold gesture. Ships DISARMED and in DRY_RUN.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: MIT
+
+   Fork of nedorazrab0/abootloop (MIT). Free software under the MIT license;
+   see LICENSE. NO WARRANTY: use is entirely at your own risk.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Source         : https://github.com/VD171/deadhand
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
+> **Languages:** English · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [فارسی](README.fa.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-KernelSU%20%7C%20APatch%20%7C%20Magisk-blue" alt="platform">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="license">
+  <img src="https://img.shields.io/badge/trigger-Vol--%20%2B%20Vol%2B%20hold-orange" alt="trigger">
+  <img src="https://img.shields.io/badge/result-CATASTROPHIC%20%26%20IRREVERSIBLE-red" alt="danger">
+</p>
+
 # deadhand
 
 > Fork of [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
@@ -6,7 +38,7 @@
 
 ---
 
-## AVISO / WARNING - READ THIS BEFORE ANYTHING ELSE
+## WARNING: READ THIS BEFORE ANYTHING ELSE
 
 **This module destroys ALL data on the device. The result is CATASTROPHIC and IRREVERSIBLE.**
 
@@ -141,7 +173,7 @@ File: `/data/adb/deadhand/config`
 ## How to cancel
 
 Release **either** Volume key before HOLD_SECONDS is up. The wipe only starts once both keys
-have been held together for the full time; after that point it **cannot be stopped**.
+have been held together for the full time. After that point it **cannot be stopped**.
 
 ---
 
@@ -160,7 +192,7 @@ su -c 'rm -rf /data/adb/deadhand'
 - Key detection relies on `getevent`; **always** test in simulation on your device before
   going live. The daemon reads all input nodes, so it does not depend on guessing which node
   carries the Volume keys.
-- Screen-off deep sleep can delay a userspace daemon; validating the gesture in DRY_RUN on
+- Screen-off deep sleep can delay a userspace daemon. Validating the gesture in DRY_RUN on
   your own device (including with the screen off) is the way to confirm it behaves there.
 - BCB writing and crypto-shred vary by manufacturer/ROM. Crypto-shred already makes the data
   unrecoverable even if the recovery factory reset fails.
@@ -171,19 +203,50 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ---
 
-## Contacts
-
-* https://vd171.ru
-* https://vd.priv8.ru
-* **Telegram:** @VD_Priv8 https://t.me/VD_Priv8
-* **Channel:** @Priv8_VD https://t.me/Priv8_VD
-* **Discord:** @VD.Priv8 https://discord.com/users/1296831918989639721
-* **E-mail:** vd.priv8@pm.me
-* **XDA-Developers:** @VD171 https://xdaforums.com/m/vd171.4699873/
-* **GitHub:** @VD171 https://github.com/VD171
-
 ## Credits
 
 Fork of **abootloop** by [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop),
-under the MIT license. The `getevent` key-detection scaffold comes from there; the two-key
+under the MIT license. The `getevent` key-detection scaffold comes from there. The two-key
 hold trigger, the crypto-shred, the factory reset and the safety rails belong to this fork.
+
+## See also
+
+- **[COPG-VD](https://github.com/VD171/COPG-VD)**: global device fingerprint / Play Integrity spoofing, whole-device with per-app scope and a WebUI.
+- **[VDBackup](https://github.com/VD171/VD-Backup)**: full app and data backup and restore as root, driven entirely from a WebUI.
+- **[VD-dropbear](https://github.com/VD171/VD-dropbear)**: a standalone rooted SSH daemon (Dropbear).
+- **[VD-Installer](https://github.com/VD171/VD-Installer)**: a frictionless root sideload APK installer (single/batch/split), KernelSU/APatch/Magisk WebUI.
+- **[VDGoogle](https://github.com/VD171/VD-Google)**: your Google services (RCS, Wallet, Play Integrity attestations), read on your device with no internet.
+- **[VDInfos](https://github.com/VD171/VD-Infos)**: a device method debugger that reads each item through every method that can read it and compares them side by side.
+- **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: a flashless, incremental self-update engine embedded into KernelSU/APatch/Magisk modules.
+- **[VD-Modules](https://github.com/VD171/VD-Modules)**: our MMRL/WebUI-X module repository (install all of these from your root manager).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: a dataset of Pixel `build.prop` fingerprints (fork of @T3SL4).
+- **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: use Telegram as an object store from a tiny Go CLI.
+
+## Contacts
+
+- https://vd171.ru
+- https://vd.priv8.ru
+- **Telegram:** @VD_Priv8 https://t.me/VD_Priv8
+- **Channel:** @Priv8_VD https://t.me/Priv8_VD
+- **Discord:** @VD.Priv8 https://discord.com/users/1296831918989639721
+- **E-mail:** vd.priv8@pm.me
+- **XDA-Developers:** @VD171 https://xdaforums.com/m/vd171.4699873/
+- **GitHub:** @VD171 https://github.com/VD171
+
+## License
+
+deadhand is licensed under the MIT license, inherited from upstream abootloop. See [LICENSE](LICENSE).
+It is provided WITHOUT WARRANTY OF ANY KIND. Use is entirely at your own risk.
+
+## Trademarks
+
+Android, KernelSU, APatch and Magisk belong to their respective owners. This project is
+independent and not affiliated with or endorsed by them.
+
+## Tags
+
+`android` `root` `kernelsu` `apatch` `magisk` `security` `anti-theft` `panic` `wipe` `anti-forensics` `deadhand`
+
+---
+
+📣 **Join the channel for updates:** @Priv8_VD https://t.me/Priv8_VD

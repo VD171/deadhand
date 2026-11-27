@@ -1,10 +1,10 @@
 id=deadhand
 name=deadhand (panic wipe)
-version=v0.3.0
-versionCode=3
+version=v0.3.1
+versionCode=4
 author=VD171 (fork of nedorazrab0/abootloop)
-description=[!] CATASTROPHIC AND IRREVERSIBLE. Holding Volume-Down + Volume-Up together for 5s wipes the device: crypto-shred of the FBE keys + factory reset. Ships DISARMED and in DRY_RUN (simulation only). Action button = arm/disarm. READ THE README FIRST.
+description=[!] CATASTROPHIC AND IRREVERSIBLE. A configurable key-hold gesture wipes the device: crypto-shred of the FBE keys + factory reset. Ships DISARMED and in DRY_RUN (simulation only). Action button = arm/disarm. READ THE README FIRST.
 updateJson=https://raw.githubusercontent.com/VD171/deadhand/main/update.json
 
-zipUrl=https://github.com/VD171/deadhand/releases/download/v0.3.0/deadhand.zip
-changelog=https://raw.githubusercontent.com/VD171/deadhand/main/changelog.md
+zipUrl=https://github.com/VD171/deadhand/releases/download/v0.3.1/deadhand-v0.3.1.zip
+changelog=https://raw.githubusercontent.com/VD171/deadhand/main/CHANGELOG.md
