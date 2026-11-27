@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
+schemaVersion: 1
+id: deadhand
+name: deadhand
+summary: Panic wipe module that crypto-shreds the FBE keys and factory-resets the device when both volume buttons are held for five seconds, shipping disarmed and in dry-run by default.
+description: README.md
+license: MIT
+homepage: https://github.com/VD171/deadhand
+support: https://github.com/VD171/deadhand/issues
+tags:
+  - kernelsu
+  - apatch
+  - magisk
+  - root
+  - security
+  - panic
+  - wipe
+  - anti-forensics
+release:
+  assetPattern: "deadhand.zip"
