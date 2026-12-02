@@ -4,6 +4,7 @@ id: deadhand
 name: deadhand
 summary: Panic wipe module that crypto-shreds the FBE keys and factory-resets the device on a configurable key-hold gesture, shipping disarmed and in dry-run by default.
 description: README.md
+icon: assets/icon.png
 license: MIT
 homepage: https://github.com/VD171/deadhand
 support: https://github.com/VD171/deadhand/issues
