@@ -11,6 +11,7 @@
 
    Site           : https://vd171.ru
    Site           : https://vd.priv8.ru
+   Site           : https://vd171.github.io/VD-Modules/
    Source         : https://github.com/VD171/deadhand
    GitHub         : @VD171 https://github.com/VD171
    XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
@@ -181,7 +182,7 @@ Fork van **abootloop** door [nedorazrab0](https://github.com/Magisk-Modules-Alt-
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: je Google-diensten (RCS, Wallet, Play Integrity-attestaties), op je apparaat gelezen zonder internet.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: een apparaatmethode-debugger die elk item leest via elke methode die het kan lezen en ze naast elkaar vergelijkt.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: een flashloze, incrementele zelfupdate-engine ingebed in KernelSU/APatch/Magisk-modules.
-- **[VD-Modules](https://github.com/VD171/VD-Modules)**: onze MMRL/WebUI-X-moduleopslag (installeer al deze vanuit je root-manager).
+- **[VD-Modules](https://github.com/VD171/VD-Modules)**: de thuisbasis en catalogus van het Android-ecosysteem van VD171.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: een dataset van Pixel `build.prop`-vingerafdrukken (fork van @T3SL4).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: gebruik Telegram als objectopslag vanuit een kleine Go-CLI.
 
@@ -189,6 +190,7 @@ Fork van **abootloop** door [nedorazrab0](https://github.com/Magisk-Modules-Alt-
 
 - https://vd171.ru
 - https://vd.priv8.ru
+- https://vd171.github.io/VD-Modules/
 - **Telegram:** @VD_Priv8 https://t.me/VD_Priv8
 - **Channel:** @Priv8_VD https://t.me/Priv8_VD
 - **Discord:** @VD.Priv8 https://discord.com/users/1296831918989639721

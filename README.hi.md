@@ -11,6 +11,7 @@
 
    Site           : https://vd171.ru
    Site           : https://vd.priv8.ru
+   Site           : https://vd171.github.io/VD-Modules/
    Source         : https://github.com/VD171/deadhand
    GitHub         : @VD171 https://github.com/VD171
    XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
@@ -221,7 +222,7 @@ factory reset और सुरक्षा बाधाएँ इस फोर�
 - **[VDGoogle](https://github.com/VD171/VD-Google)**: आपकी Google सेवाएँ (RCS, Wallet, Play Integrity प्रमाणन), आपके डिवाइस पर बिना इंटरनेट के पढ़ी गईं।
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: एक डिवाइस मेथड डिबगर जो प्रत्येक आइटम को उसे पढ़ सकने वाली हर विधि से पढ़ता है और उन्हें साथ-साथ तुलना करता है।
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: एक फ़्लैशलेस, इन्क्रीमेंटल सेल्फ-अपडेट इंजन जो KernelSU/APatch/Magisk मॉड्यूल में एम्बेडेड है।
-- **[VD-Modules](https://github.com/VD171/VD-Modules)**: हमारा MMRL/WebUI-X मॉड्यूल रिपॉज़िटरी (इन सभी को अपने root मैनेजर से इंस्टॉल करें)।
+- **[VD-Modules](https://github.com/VD171/VD-Modules)**: VD171 के Android पारिस्थितिकी तंत्र का घर और कैटलॉग.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` फिंगरप्रिंट का एक डेटासेट (@T3SL4 का फोर्क)।
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: एक छोटे Go CLI से Telegram को एक ऑब्जेक्ट स्टोर के रूप में उपयोग करें।
 
@@ -229,6 +230,7 @@ factory reset और सुरक्षा बाधाएँ इस फोर�
 
 - https://vd171.ru
 - https://vd.priv8.ru
+- https://vd171.github.io/VD-Modules/
 - **Telegram:** @VD_Priv8 https://t.me/VD_Priv8
 - **Channel:** @Priv8_VD https://t.me/Priv8_VD
 - **Discord:** @VD.Priv8 https://discord.com/users/1296831918989639721
