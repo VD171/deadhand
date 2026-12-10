@@ -39,7 +39,7 @@
 
 ---
 
-## 警告 - 在做任何事之前先阅读此内容
+## 警告, 在做任何事之前先阅读此内容
 
 **此模块会摧毁设备上的所有数据。后果是灾难性且不可逆的。**
 
@@ -206,7 +206,7 @@ su -c 'rm -rf /data/adb/deadhand'
 - **[VDInfos](https://github.com/VD171/VD-Infos)**：一个设备方法调试器，通过每一种能够读取某项内容的方法来读取它，并将它们并排比较。
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**：一个无需刷机的增量自更新引擎，内嵌于 KernelSU/APatch/Magisk 模块中。
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**：我们的 MMRL/WebUI-X 模块仓库（从你的 root 管理器一并安装这些）。
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**：一个 Pixel `build.prop` 指纹数据集（@T3SL4 的复刻）。
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**：一个 Pixel `build.prop` 指纹数据集（[@T3SL4](https://github.com/0x11DFE) 的复刻）。
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**：通过一个小巧的 Go CLI 把 Telegram 当作对象存储来使用。
 
 ## Contacts

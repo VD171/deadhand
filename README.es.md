@@ -179,7 +179,7 @@ Archivo: `/data/adb/deadhand/config`
 ## Cómo cancelar
 
 Suelta **cualquiera** de las teclas de volumen antes de que se cumpla HOLD_SECONDS. El
-borrado solo empieza una vez que ambas teclas se han mantenido juntas todo el tiempo; a
+borrado solo empieza una vez que ambas teclas se han mantenido juntas todo el tiempo, a
 partir de ese punto **no se puede detener**.
 
 ---
@@ -196,7 +196,7 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Limitaciones y responsabilidad
 
-- La detección de teclas depende de `getevent`; prueba **siempre** en simulación en tu
+- La detección de teclas depende de `getevent`, prueba **siempre** en simulación en tu
   dispositivo antes de pasar a modo real. El daemon lee todos los nodos de entrada, así que
   no depende de adivinar qué nodo lleva las teclas de volumen.
 - El sueño profundo con la pantalla apagada puede retrasar un daemon de espacio de usuario;
@@ -214,7 +214,7 @@ su -c 'rm -rf /data/adb/deadhand'
 ## Créditos
 
 Fork de **abootloop** de [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop),
-bajo la licencia MIT. El andamiaje de detección de teclas con `getevent` viene de ahí; el
+bajo la licencia MIT. El andamiaje de detección de teclas con `getevent` viene de ahí, el
 disparador de pulsación de dos teclas, el crypto-shred, el restablecimiento de fábrica y los
 mecanismos de seguridad pertenecen a este fork.
 
@@ -228,7 +228,7 @@ mecanismos de seguridad pertenecen a este fork.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: un depurador de métodos del dispositivo que lee cada elemento por cada método que puede leerlo y los compara lado a lado.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: un motor de autoactualización incremental sin flasheo, integrado en módulos KernelSU/APatch/Magisk.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: el hogar y catálogo del ecosistema Android de VD171.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: un conjunto de datos de huellas `build.prop` de Pixel (fork de @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: un conjunto de datos de huellas `build.prop` de Pixel (fork de [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: usa Telegram como almacén de objetos desde una pequeña CLI en Go.
 
 ## Contacts
@@ -246,7 +246,7 @@ mecanismos de seguridad pertenecen a este fork.
 ## Licencia
 
 deadhand se distribuye bajo la licencia MIT, heredada del abootloop original. Consulta [LICENSE](LICENSE).
-Se proporciona SIN GARANTÍA DE NINGÚN TIPO; el uso es enteramente bajo tu propio riesgo.
+Se proporciona SIN GARANTÍA DE NINGÚN TIPO, el uso es enteramente bajo tu propio riesgo.
 
 ## Marcas comerciales
 

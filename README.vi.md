@@ -39,7 +39,7 @@
 
 ---
 
-## CẢNH BÁO - ĐỌC ĐIỀU NÀY TRƯỚC MỌI THỨ KHÁC
+## CẢNH BÁO, ĐỌC ĐIỀU NÀY TRƯỚC MỌI THỨ KHÁC
 
 **Mô-đun này phá hủy TẤT CẢ dữ liệu trên thiết bị. Kết quả là THẢM KHỐC và KHÔNG THỂ ĐẢO NGƯỢC.**
 
@@ -178,7 +178,7 @@ Tệp: `/data/adb/deadhand/config`
 ## Cách hủy
 
 Thả **một trong hai** phím Âm lượng trước khi hết HOLD_SECONDS. Việc xóa chỉ bắt đầu khi cả hai
-phím đã được giữ cùng nhau trong suốt thời gian; sau thời điểm đó nó **không thể dừng lại**.
+phím đã được giữ cùng nhau trong suốt thời gian, sau thời điểm đó nó **không thể dừng lại**.
 
 ---
 
@@ -194,10 +194,10 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Giới hạn và trách nhiệm
 
-- Việc phát hiện phím dựa vào `getevent`; **luôn luôn** kiểm tra trong mô phỏng trên thiết bị
+- Việc phát hiện phím dựa vào `getevent`, **luôn luôn** kiểm tra trong mô phỏng trên thiết bị
   của bạn trước khi chuyển sang chế độ thực. Daemon đọc tất cả các nút đầu vào, nên nó không phụ
   thuộc vào việc đoán nút nào mang các phím Âm lượng.
-- Chế độ ngủ sâu khi tắt màn hình có thể làm trễ một daemon ở không gian người dùng; xác thực cử
+- Chế độ ngủ sâu khi tắt màn hình có thể làm trễ một daemon ở không gian người dùng, xác thực cử
   chỉ trong DRY_RUN trên chính thiết bị của bạn (kể cả khi tắt màn hình) là cách để xác nhận nó
   hoạt động đúng ở đó.
 - Việc ghi BCB và hủy khóa mã hóa khác nhau tùy nhà sản xuất/ROM. Hủy khóa mã hóa đã khiến dữ
@@ -212,7 +212,7 @@ su -c 'rm -rf /data/adb/deadhand'
 ## Ghi công
 
 Fork của **abootloop** bởi [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop),
-theo giấy phép MIT. Khung phát hiện phím bằng `getevent` đến từ đó; cơ chế kích hoạt giữ hai
+theo giấy phép MIT. Khung phát hiện phím bằng `getevent` đến từ đó, cơ chế kích hoạt giữ hai
 phím, việc hủy khóa mã hóa, việc khôi phục cài đặt gốc và các rào chắn an toàn thuộc về fork
 này.
 
@@ -226,7 +226,7 @@ này.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: một trình gỡ lỗi phương pháp thiết bị, đọc từng mục qua mọi phương pháp có thể đọc nó và so sánh chúng cạnh nhau.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: một engine tự cập nhật tăng dần, không cần flash, nhúng vào các mô-đun KernelSU/APatch/Magisk.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: ngôi nhà và danh mục của hệ sinh thái Android của VD171.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: một tập dữ liệu dấu vân tay `build.prop` của Pixel (fork của @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: một tập dữ liệu dấu vân tay `build.prop` của Pixel (fork của [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: dùng Telegram làm kho lưu trữ đối tượng từ một Go CLI nhỏ gọn.
 
 ## Contacts
@@ -244,7 +244,7 @@ này.
 ## Giấy phép
 
 deadhand được cấp phép theo giấy phép MIT, kế thừa từ abootloop thượng nguồn. Xem [LICENSE](LICENSE).
-Nó được cung cấp MÀ KHÔNG CÓ BẢO HÀNH DƯỚI BẤT KỲ HÌNH THỨC NÀO; việc sử dụng hoàn toàn là rủi ro của chính bạn.
+Nó được cung cấp MÀ KHÔNG CÓ BẢO HÀNH DƯỚI BẤT KỲ HÌNH THỨC NÀO, việc sử dụng hoàn toàn là rủi ro của chính bạn.
 
 ## Thương hiệu
 

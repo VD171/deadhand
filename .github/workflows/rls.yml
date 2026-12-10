@@ -36,8 +36,8 @@ jobs:
 
       - name: Compressing
         run: |
-          zip -9rv "./deadhand-${version}.zip" ./* -x ./.git ./.github ./README.md \
-            './README.??.md' ./update.json ./CHANGELOG.md ./module.yaml
+          zip -9rv "./deadhand-${version}.zip" ./* -x ./.git ./.github './*.md' \
+            ./update.json ./module.yaml
 
       - name: Releasing
         run: |

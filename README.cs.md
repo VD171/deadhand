@@ -174,7 +174,7 @@ Soubor: `/data/adb/deadhand/config`
 ## Jak zrušit
 
 Uvolněte **kteroukoli** klávesu hlasitosti před vypršením HOLD_SECONDS. Mazání se spustí, až
-když jsou obě klávesy podrženy společně po celou dobu; po tomto bodě jej **nelze zastavit**.
+když jsou obě klávesy podrženy společně po celou dobu, po tomto bodě jej **nelze zastavit**.
 
 ---
 
@@ -190,10 +190,10 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Omezení a odpovědnost
 
-- Detekce kláves se spoléhá na `getevent`; **vždy** otestujte v simulaci na svém zařízení,
+- Detekce kláves se spoléhá na `getevent`, **vždy** otestujte v simulaci na svém zařízení,
   než přejdete na ostro. Démon čte všechny vstupní uzly, takže nezávisí na hádání, který
   uzel nese klávesy hlasitosti.
-- Hluboký spánek při zhasnuté obrazovce může zdržet démona v uživatelském prostoru; ověření
+- Hluboký spánek při zhasnuté obrazovce může zdržet démona v uživatelském prostoru, ověření
   gesta v DRY_RUN na vlastním zařízení (i se zhasnutou obrazovkou) je způsob, jak potvrdit,
   že se tam chová správně.
 - Zápis do BCB a crypto-shred se liší podle výrobce/ROM. Crypto-shred učiní data
@@ -208,7 +208,7 @@ su -c 'rm -rf /data/adb/deadhand'
 ## Poděkování
 
 Fork projektu **abootloop** od [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop),
-pod licencí MIT. Kostra detekce kláves pomocí `getevent` pochází odtud; spouštěč podržením
+pod licencí MIT. Kostra detekce kláves pomocí `getevent` pochází odtud, spouštěč podržením
 dvou kláves, crypto-shred, tovární nastavení a bezpečnostní pojistky patří tomuto forku.
 
 ## Viz také
@@ -221,7 +221,7 @@ dvou kláves, crypto-shred, tovární nastavení a bezpečnostní pojistky patř
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: ladicí nástroj metod zařízení, který čte každou položku každou metodou, jež ji umí přečíst, a porovnává je vedle sebe.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: bezflashový, inkrementální samoaktualizační engine vestavěný do modulů KernelSU/APatch/Magisk.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: domov a katalog ekosystému Androidu od VD171.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: datová sada otisků `build.prop` zařízení Pixel (fork @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: datová sada otisků `build.prop` zařízení Pixel (fork [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: používejte Telegram jako úložiště objektů z drobného Go CLI.
 
 ## Contacts
@@ -239,7 +239,7 @@ dvou kláves, crypto-shred, tovární nastavení a bezpečnostní pojistky patř
 ## Licence
 
 deadhand je licencován pod licencí MIT, zděděnou z upstreamového abootloop. Viz [LICENSE](LICENSE).
-Je poskytován BEZ JAKÉKOLI ZÁRUKY; použití je zcela na vlastní riziko.
+Je poskytován BEZ JAKÉKOLI ZÁRUKY, použití je zcela na vlastní riziko.
 
 ## Ochranné známky
 

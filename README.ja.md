@@ -39,7 +39,7 @@
 
 ---
 
-## 警告 - 何よりも先にこれを読むこと
+## 警告, 何よりも先にこれを読むこと
 
 **このモジュールはデバイス上のすべてのデータを破壊します。その結果は破滅的かつ不可逆です。**
 
@@ -221,7 +221,7 @@ su -c 'rm -rf /data/adb/deadhand'
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: 各項目をそれを読み取れるあらゆる方法で読み取り、並べて比較するデバイスメソッドデバッガー。
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU/APatch/Magisk モジュールに組み込まれる、フラッシュ不要の増分自己更新エンジン。
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: VD171のAndroidエコシステムの拠点でありカタログ.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel の `build.prop` フィンガープリントのデータセット（@T3SL4 のフォーク）。
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel の `build.prop` フィンガープリントのデータセット（[@T3SL4](https://github.com/0x11DFE) のフォーク）。
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: 小さな Go CLI から Telegram をオブジェクトストアとして使用。
 
 ## 連絡先

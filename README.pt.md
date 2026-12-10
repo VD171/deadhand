@@ -39,7 +39,7 @@
 
 ---
 
-## AVISO / WARNING - LEIA ISTO ANTES DE QUALQUER COISA
+## AVISO / WARNING, LEIA ISTO ANTES DE QUALQUER COISA
 
 **Este módulo destrói TODOS os dados do dispositivo. O resultado é CATASTRÓFICO e IRREVERSÍVEL.**
 
@@ -145,7 +145,7 @@ Arquivo: `/data/adb/deadhand/config`
 
 ## Como cancelar
 
-Solte **qualquer uma** das teclas de Volume antes de o HOLD_SECONDS acabar. O apagamento só começa depois que ambas as teclas foram seguradas juntas pelo tempo todo; após esse ponto ele **não pode ser interrompido**.
+Solte **qualquer uma** das teclas de Volume antes de o HOLD_SECONDS acabar. O apagamento só começa depois que ambas as teclas foram seguradas juntas pelo tempo todo, após esse ponto ele **não pode ser interrompido**.
 
 ---
 
@@ -161,8 +161,8 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Limitações e responsabilidade
 
-- A detecção de teclas depende do `getevent`; **sempre** teste em simulação no seu dispositivo antes de ir para o modo ativo. O daemon lê todos os nós de entrada, então não depende de adivinhar qual nó carrega as teclas de Volume.
-- O deep sleep com a tela desligada pode atrasar um daemon em espaço de usuário; validar o gesto em DRY_RUN no seu próprio dispositivo (inclusive com a tela desligada) é a maneira de confirmar que ele se comporta ali.
+- A detecção de teclas depende do `getevent`, **sempre** teste em simulação no seu dispositivo antes de ir para o modo ativo. O daemon lê todos os nós de entrada, então não depende de adivinhar qual nó carrega as teclas de Volume.
+- O deep sleep com a tela desligada pode atrasar um daemon em espaço de usuário, validar o gesto em DRY_RUN no seu próprio dispositivo (inclusive com a tela desligada) é a maneira de confirmar que ele se comporta ali.
 - A escrita no BCB e o crypto-shred variam por fabricante/ROM. O crypto-shred já torna os dados irrecuperáveis mesmo que a restauração de fábrica do recovery falhe.
 - Não há garantia de nenhum tipo (veja LICENSE). O uso é **por sua conta e risco**. O autor não se responsabiliza por perda de dados, uso indevido ou disparo acidental.
 - Não instale isto em um dispositivo que não seja seu, nem no dispositivo de outra pessoa sem o consentimento explícito e informado dela.
@@ -171,7 +171,7 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Créditos
 
-Fork do **abootloop** por [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop), sob a licença MIT. O arcabouço de detecção de teclas `getevent` vem de lá; o gatilho de segurar duas teclas, o crypto-shred, a restauração de fábrica e as travas de segurança pertencem a este fork.
+Fork do **abootloop** por [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop), sob a licença MIT. O arcabouço de detecção de teclas `getevent` vem de lá, o gatilho de segurar duas teclas, o crypto-shred, a restauração de fábrica e as travas de segurança pertencem a este fork.
 
 ## Veja também
 
@@ -183,7 +183,7 @@ Fork do **abootloop** por [nedorazrab0](https://github.com/Magisk-Modules-Alt-Re
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: um depurador de métodos do dispositivo que lê cada item por todos os métodos capazes de lê-lo e os compara lado a lado.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: um motor de autoatualização incremental e sem flash embutido em módulos KernelSU/APatch/Magisk.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: o lar e catálogo do ecossistema Android do VD171.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: um conjunto de dados de impressões digitais `build.prop` de Pixel (fork de @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: um conjunto de dados de impressões digitais `build.prop` de Pixel (fork de [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: use o Telegram como um armazenamento de objetos a partir de uma pequena CLI em Go.
 
 ## Contacts
@@ -200,7 +200,7 @@ Fork do **abootloop** por [nedorazrab0](https://github.com/Magisk-Modules-Alt-Re
 
 ## Licença
 
-deadhand é licenciado sob a licença MIT, herdada do abootloop upstream. Veja [LICENSE](LICENSE). É fornecido SEM GARANTIA DE QUALQUER TIPO; o uso é inteiramente por sua conta e risco.
+deadhand é licenciado sob a licença MIT, herdada do abootloop upstream. Veja [LICENSE](LICENSE). É fornecido SEM GARANTIA DE QUALQUER TIPO, o uso é inteiramente por sua conta e risco.
 
 ## Marcas registradas
 

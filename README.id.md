@@ -39,7 +39,7 @@
 
 ---
 
-## PERINGATAN - BACA INI SEBELUM HAL LAIN APA PUN
+## PERINGATAN, BACA INI SEBELUM HAL LAIN APA PUN
 
 **Modul ini menghancurkan SEMUA data pada perangkat. Hasilnya KATASTROFIK dan TIDAK DAPAT DIPULIHKAN.**
 
@@ -179,7 +179,7 @@ saat boot).
 ## Cara membatalkan
 
 Lepaskan **salah satu** tombol Volume sebelum HOLD_SECONDS habis. Penghapusan baru dimulai setelah
-kedua tombol ditahan bersamaan selama durasi penuh; setelah titik itu ia **tidak dapat dihentikan**.
+kedua tombol ditahan bersamaan selama durasi penuh, setelah titik itu ia **tidak dapat dihentikan**.
 
 ---
 
@@ -195,10 +195,10 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Keterbatasan dan tanggung jawab
 
-- Deteksi tombol mengandalkan `getevent`; **selalu** uji dalam simulasi pada perangkat Anda sebelum
+- Deteksi tombol mengandalkan `getevent`, **selalu** uji dalam simulasi pada perangkat Anda sebelum
   beralih ke langsung. Daemon membaca semua node input, sehingga ia tidak bergantung pada menebak
   node mana yang membawa tombol Volume.
-- Deep sleep saat layar mati dapat menunda daemon ruang pengguna; memvalidasi gerakan dalam DRY_RUN
+- Deep sleep saat layar mati dapat menunda daemon ruang pengguna, memvalidasi gerakan dalam DRY_RUN
   pada perangkat Anda sendiri (termasuk dengan layar mati) adalah cara untuk memastikan ia
   berperilaku semestinya di sana.
 - Penulisan BCB dan crypto-shred bervariasi menurut produsen/ROM. Crypto-shred sudah membuat data
@@ -213,7 +213,7 @@ su -c 'rm -rf /data/adb/deadhand'
 ## Kredit
 
 Fork dari **abootloop** oleh [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop),
-di bawah lisensi MIT. Kerangka deteksi tombol `getevent` berasal dari sana; pemicu penahanan dua
+di bawah lisensi MIT. Kerangka deteksi tombol `getevent` berasal dari sana, pemicu penahanan dua
 tombol, crypto-shred, factory reset, dan pengaman adalah milik fork ini.
 
 ## Lihat juga
@@ -226,7 +226,7 @@ tombol, crypto-shred, factory reset, dan pengaman adalah milik fork ini.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: debugger metode perangkat yang membaca setiap item melalui setiap metode yang dapat membacanya dan membandingkannya berdampingan.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: mesin pembaruan-mandiri inkremental tanpa flash yang disematkan ke dalam modul KernelSU/APatch/Magisk.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: rumah dan katalog ekosistem Android VD171.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: dataset fingerprint `build.prop` Pixel (fork dari @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: dataset fingerprint `build.prop` Pixel (fork dari [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: gunakan Telegram sebagai object store dari CLI Go kecil.
 
 ## Kontak
@@ -244,7 +244,7 @@ tombol, crypto-shred, factory reset, dan pengaman adalah milik fork ini.
 ## Lisensi
 
 deadhand dilisensikan di bawah lisensi MIT, diwarisi dari abootloop di hulu. Lihat [LICENSE](LICENSE).
-Ia disediakan TANPA JAMINAN APA PUN; penggunaan sepenuhnya merupakan risiko Anda sendiri.
+Ia disediakan TANPA JAMINAN APA PUN, penggunaan sepenuhnya merupakan risiko Anda sendiri.
 
 ## Merek dagang
 

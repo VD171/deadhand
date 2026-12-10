@@ -183,7 +183,7 @@ Datei: `/data/adb/deadhand/config`
 ## Wie man abbricht
 
 Lass **eine** der Lautstärketasten los, bevor HOLD_SECONDS abgelaufen ist. Das Löschen
-startet erst, sobald beide Tasten die volle Zeit zusammen gehalten wurden; ab diesem
+startet erst, sobald beide Tasten die volle Zeit zusammen gehalten wurden, ab diesem
 Punkt **kann es nicht mehr gestoppt werden**.
 
 ---
@@ -200,10 +200,10 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Einschränkungen und Verantwortung
 
-- Die Tastenerkennung stützt sich auf `getevent`; teste **immer** in der Simulation auf
+- Die Tastenerkennung stützt sich auf `getevent`, teste **immer** in der Simulation auf
   deinem Gerät, bevor du live gehst. Der Daemon liest alle Eingabe-Nodes, sodass er nicht
   darauf angewiesen ist zu raten, welcher Node die Lautstärketasten führt.
-- Tiefschlaf bei ausgeschaltetem Bildschirm kann einen Userspace-Daemon verzögern; die
+- Tiefschlaf bei ausgeschaltetem Bildschirm kann einen Userspace-Daemon verzögern, die
   Geste in DRY_RUN auf deinem eigenen Gerät zu validieren (auch bei ausgeschaltetem
   Bildschirm) ist der Weg, um zu bestätigen, dass sie sich dort korrekt verhält.
 - BCB-Schreiben und Crypto-Shred unterscheiden sich je nach Hersteller/ROM. Der
@@ -220,7 +220,7 @@ su -c 'rm -rf /data/adb/deadhand'
 ## Danksagungen
 
 Fork von **abootloop** von [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop),
-unter der MIT-Lizenz. Das Gerüst zur Tastenerkennung per `getevent` stammt von dort; der
+unter der MIT-Lizenz. Das Gerüst zur Tastenerkennung per `getevent` stammt von dort, der
 Auslöser durch Halten mit zwei Tasten, der Crypto-Shred, der Werksreset und die
 Sicherheitsvorkehrungen gehören zu diesem Fork.
 
@@ -234,7 +234,7 @@ Sicherheitsvorkehrungen gehören zu diesem Fork.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: ein Debugger für Gerätemethoden, der jedes Element über jede Methode liest, die es lesen kann, und sie nebeneinander vergleicht.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: eine flashlose, inkrementelle Selbstaktualisierungs-Engine, eingebettet in KernelSU/APatch/Magisk-Module.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: die Heimat und der Katalog des Android-Ökosystems von VD171.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: ein Datensatz von Pixel-`build.prop`-Fingerabdrücken (Fork von @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: ein Datensatz von Pixel-`build.prop`-Fingerabdrücken (Fork von [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: nutze Telegram als Objektspeicher über eine winzige Go-CLI.
 
 ## Contacts
@@ -252,7 +252,7 @@ Sicherheitsvorkehrungen gehören zu diesem Fork.
 ## Lizenz
 
 deadhand steht unter der MIT-Lizenz, geerbt vom Upstream-abootloop. Siehe [LICENSE](LICENSE).
-Es wird OHNE JEGLICHE GARANTIE bereitgestellt; die Nutzung erfolgt vollständig auf eigenes Risiko.
+Es wird OHNE JEGLICHE GARANTIE bereitgestellt, die Nutzung erfolgt vollständig auf eigenes Risiko.
 
 ## Markenzeichen
 

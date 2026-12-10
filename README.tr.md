@@ -39,7 +39,7 @@
 
 ---
 
-## UYARI - HER ŞEYDEN ÖNCE BUNU OKUYUN
+## UYARI, HER ŞEYDEN ÖNCE BUNU OKUYUN
 
 **Bu modül cihazdaki TÜM verileri yok eder. Sonuç FELAKETTİR ve GERİ ALINAMAZ.**
 
@@ -179,7 +179,7 @@ Dosya: `/data/adb/deadhand/config`
 ## Nasıl iptal edilir
 
 HOLD_SECONDS dolmadan **herhangi bir** Ses tuşunu bırakın. Temizleme yalnızca her iki tuş da
-tüm süre boyunca birlikte basılı tutulduğunda başlar; o noktadan sonra **durdurulamaz**.
+tüm süre boyunca birlikte basılı tutulduğunda başlar, o noktadan sonra **durdurulamaz**.
 
 ---
 
@@ -195,10 +195,10 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Sınırlamalar ve sorumluluk
 
-- Tuş algılama `getevent` üzerine dayanır; canlıya geçmeden önce **her zaman** cihazınızda
+- Tuş algılama `getevent` üzerine dayanır, canlıya geçmeden önce **her zaman** cihazınızda
   simülasyonda test edin. Daemon tüm giriş düğümlerini okur, bu nedenle Ses tuşlarını hangi
   düğümün taşıdığını tahmin etmeye bağlı değildir.
-- Ekran kapalıyken derin uyku, bir kullanıcı alanı daemon'unu geciktirebilir; hareketi kendi
+- Ekran kapalıyken derin uyku, bir kullanıcı alanı daemon'unu geciktirebilir, hareketi kendi
   cihazınızda DRY_RUN modunda (ekran kapalıyken dahil) doğrulamak, orada davranışını teyit
   etmenin yoludur.
 - BCB yazma ve kripto parçalama üreticiye/ROM'a göre değişir. Kurtarmadaki fabrika sıfırlaması
@@ -214,7 +214,7 @@ su -c 'rm -rf /data/adb/deadhand'
 
 [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop) tarafından geliştirilen
 **abootloop**'un MIT lisansı altındaki çatallaması. `getevent` ile tuş algılama iskeleti
-oradan gelir; iki tuşu basılı tutma tetikleyicisi, kripto parçalama, fabrika ayarlarına
+oradan gelir, iki tuşu basılı tutma tetikleyicisi, kripto parçalama, fabrika ayarlarına
 sıfırlama ve güvenlik korkulukları bu çatallamaya aittir.
 
 ## Ayrıca bakınız
@@ -227,7 +227,7 @@ sıfırlama ve güvenlik korkulukları bu çatallamaya aittir.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: her bir öğeyi okuyabilen her yöntemle okuyan ve bunları yan yana karşılaştıran bir cihaz yöntemi hata ayıklayıcısı.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: KernelSU/APatch/Magisk modüllerine gömülü, flash'sız, artımlı bir kendi kendine güncelleme motoru.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: VD171'in Android ekosisteminin evi ve kataloğu.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` parmak izlerinden oluşan bir veri kümesi (@T3SL4'nın çatallaması).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` parmak izlerinden oluşan bir veri kümesi ([@T3SL4](https://github.com/0x11DFE)'nın çatallaması).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: Telegram'ı minik bir Go CLI'den nesne deposu olarak kullanın.
 
 ## Contacts
@@ -245,7 +245,7 @@ sıfırlama ve güvenlik korkulukları bu çatallamaya aittir.
 ## Lisans
 
 deadhand, üst akış abootloop'tan devralınan MIT lisansı altında lisanslanmıştır. Bkz. [LICENSE](LICENSE).
-HİÇBİR TÜRDEN GARANTİ OLMAKSIZIN sağlanır; kullanım tamamen kendi sorumluluğunuzdadır.
+HİÇBİR TÜRDEN GARANTİ OLMAKSIZIN sağlanır, kullanım tamamen kendi sorumluluğunuzdadır.
 
 ## Ticari markalar
 

@@ -39,7 +39,7 @@
 
 ---
 
-## VARNING - LÄS DETTA INNAN NÅGOT ANNAT
+## VARNING, LÄS DETTA INNAN NÅGOT ANNAT
 
 **Denna modul förstör ALL data på enheten. Resultatet är KATASTROFALT och OÅTERKALLELIGT.**
 
@@ -175,7 +175,7 @@ Fil: `/data/adb/deadhand/config`
 ## Hur man avbryter
 
 Släpp **endera** volymtangenten innan HOLD_SECONDS är ute. Raderingen börjar först när båda
-tangenterna har hållits tillsammans hela tiden; efter den punkten **kan den inte stoppas**.
+tangenterna har hållits tillsammans hela tiden, efter den punkten **kan den inte stoppas**.
 
 ---
 
@@ -191,10 +191,10 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Begränsningar och ansvar
 
-- Tangentdetektering förlitar sig på `getevent`; testa **alltid** i simulering på din enhet
+- Tangentdetektering förlitar sig på `getevent`, testa **alltid** i simulering på din enhet
   innan du går skarpt. Daemonen läser alla indatanoder, så den är inte beroende av att gissa
   vilken nod som bär volymtangenterna.
-- Djup sömn med skärmen av kan fördröja en daemon i användarutrymmet; att validera gesten i
+- Djup sömn med skärmen av kan fördröja en daemon i användarutrymmet, att validera gesten i
   DRY_RUN på din egen enhet (även med skärmen av) är sättet att bekräfta att den beter sig där.
 - BCB-skrivning och kryptoförstörelse varierar mellan tillverkare/ROM. Kryptoförstörelse gör
   redan datan oåterställbar även om fabriksåterställningen i recovery misslyckas.
@@ -208,7 +208,7 @@ su -c 'rm -rf /data/adb/deadhand'
 ## Tack till
 
 Fork av **abootloop** av [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop),
-under MIT-licensen. Ställningen för tangentdetektering med `getevent` kommer därifrån; utlösaren
+under MIT-licensen. Ställningen för tangentdetektering med `getevent` kommer därifrån, utlösaren
 med nedhållning av två tangenter, kryptoförstörelsen, fabriksåterställningen och
 säkerhetsspärrarna tillhör denna fork.
 
@@ -222,7 +222,7 @@ säkerhetsspärrarna tillhör denna fork.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: en felsökare för enhetsmetoder som läser varje objekt genom varje metod som kan läsa det och jämför dem sida vid sida.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: en flashlös, inkrementell självuppdateringsmotor inbäddad i KernelSU/APatch/Magisk-moduler.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: hemmet och katalogen för VD171:s Android-ekosystem.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: en datamängd med Pixel-`build.prop`-fingeravtryck (fork av @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: en datamängd med Pixel-`build.prop`-fingeravtryck (fork av [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: använd Telegram som ett objektlager från ett litet Go-CLI.
 
 ## Kontakter
@@ -240,7 +240,7 @@ säkerhetsspärrarna tillhör denna fork.
 ## Licens
 
 deadhand är licensierad under MIT-licensen, ärvd från uppströms abootloop. Se [LICENSE](LICENSE).
-Den tillhandahålls UTAN NÅGON SOM HELST GARANTI; användning sker helt på egen risk.
+Den tillhandahålls UTAN NÅGON SOM HELST GARANTI, användning sker helt på egen risk.
 
 ## Varumärken
 

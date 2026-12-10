@@ -39,7 +39,7 @@
 
 ---
 
-## OSTRZEŻENIE / WARNING - PRZECZYTAJ TO PRZED WSZYSTKIM INNYM
+## OSTRZEŻENIE / WARNING, PRZECZYTAJ TO PRZED WSZYSTKIM INNYM
 
 **Ten moduł niszczy WSZYSTKIE dane na urządzeniu. Skutek jest KATASTROFALNY i NIEODWRACALNY.**
 
@@ -145,7 +145,7 @@ Plik: `/data/adb/deadhand/config`
 
 ## Jak anulować
 
-Zwolnij **którykolwiek** przycisk głośności przed upływem HOLD_SECONDS. Czyszczenie zaczyna się dopiero, gdy oba przyciski były przytrzymane razem przez pełny czas; po tym punkcie **nie można go zatrzymać**.
+Zwolnij **którykolwiek** przycisk głośności przed upływem HOLD_SECONDS. Czyszczenie zaczyna się dopiero, gdy oba przyciski były przytrzymane razem przez pełny czas, po tym punkcie **nie można go zatrzymać**.
 
 ---
 
@@ -161,8 +161,8 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Ograniczenia i odpowiedzialność
 
-- Wykrywanie przycisków opiera się na `getevent`; **zawsze** testuj w symulacji na swoim urządzeniu, zanim przejdziesz na tryb aktywny. Demon odczytuje wszystkie węzły wejściowe, więc nie zależy od zgadywania, który węzeł obsługuje przyciski głośności.
-- Głęboki sen przy wyłączonym ekranie może opóźnić demona w przestrzeni użytkownika; walidacja gestu w DRY_RUN na własnym urządzeniu (również przy wyłączonym ekranie) to sposób na potwierdzenie, że działa tam poprawnie.
+- Wykrywanie przycisków opiera się na `getevent`, **zawsze** testuj w symulacji na swoim urządzeniu, zanim przejdziesz na tryb aktywny. Demon odczytuje wszystkie węzły wejściowe, więc nie zależy od zgadywania, który węzeł obsługuje przyciski głośności.
+- Głęboki sen przy wyłączonym ekranie może opóźnić demona w przestrzeni użytkownika, walidacja gestu w DRY_RUN na własnym urządzeniu (również przy wyłączonym ekranie) to sposób na potwierdzenie, że działa tam poprawnie.
 - Zapis do BCB i crypto-shred różnią się w zależności od producenta/ROM-u. Crypto-shred i tak czyni dane nieodzyskiwalnymi, nawet jeśli przywrócenie ustawień fabrycznych przez recovery się nie powiedzie.
 - Nie ma żadnej gwarancji (zobacz LICENSE). Używasz **na własne ryzyko**. Autor nie odpowiada za utratę danych, niewłaściwe użycie ani przypadkowe uruchomienie.
 - Nie instaluj tego na urządzeniu, które nie należy do Ciebie, ani na cudzym urządzeniu bez wyraźnej, świadomej zgody właściciela.
@@ -171,7 +171,7 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Podziękowania
 
-Fork **abootloop** autorstwa [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop), na licencji MIT. Szkielet wykrywania przycisków `getevent` pochodzi stamtąd; wyzwalacz przytrzymania dwóch przycisków, crypto-shred, przywrócenie ustawień fabrycznych i zabezpieczenia należą do tego forka.
+Fork **abootloop** autorstwa [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop), na licencji MIT. Szkielet wykrywania przycisków `getevent` pochodzi stamtąd, wyzwalacz przytrzymania dwóch przycisków, crypto-shred, przywrócenie ustawień fabrycznych i zabezpieczenia należą do tego forka.
 
 ## Zobacz także
 
@@ -183,7 +183,7 @@ Fork **abootloop** autorstwa [nedorazrab0](https://github.com/Magisk-Modules-Alt
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: debugger metod urządzenia, który odczytuje każdy element każdą metodą zdolną go odczytać i porównuje je obok siebie.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: bezflashowy, przyrostowy silnik samoaktualizacji wbudowany w moduły KernelSU/APatch/Magisk.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: dom i katalog ekosystemu Androida VD171.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: zbiór odcisków `build.prop` urządzeń Pixel (fork @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: zbiór odcisków `build.prop` urządzeń Pixel (fork [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: używaj Telegrama jako magazynu obiektów z małego CLI w Go.
 
 ## Contacts
@@ -200,7 +200,7 @@ Fork **abootloop** autorstwa [nedorazrab0](https://github.com/Magisk-Modules-Alt
 
 ## Licencja
 
-deadhand jest licencjonowany na licencji MIT, odziedziczonej z nadrzędnego abootloop. Zobacz [LICENSE](LICENSE). Jest dostarczany BEZ JAKIEJKOLWIEK GWARANCJI; używasz całkowicie na własne ryzyko.
+deadhand jest licencjonowany na licencji MIT, odziedziczonej z nadrzędnego abootloop. Zobacz [LICENSE](LICENSE). Jest dostarczany BEZ JAKIEJKOLWIEK GWARANCJI, używasz całkowicie na własne ryzyko.
 
 ## Znaki towarowe
 

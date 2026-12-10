@@ -39,7 +39,7 @@
 
 ---
 
-## AVERTISSEMENT - À LIRE AVANT TOUTE AUTRE CHOSE
+## AVERTISSEMENT, À LIRE AVANT TOUTE AUTRE CHOSE
 
 **Ce module détruit TOUTES les données de l'appareil. Le résultat est CATASTROPHIQUE et IRRÉVERSIBLE.**
 
@@ -178,7 +178,7 @@ lit au boot).
 ## Comment annuler
 
 Relâchez **l'une ou l'autre** touche Volume avant la fin de HOLD_SECONDS. L'effacement ne démarre
-qu'une fois les deux touches maintenues ensemble pendant toute la durée ; passé ce point, il **ne
+qu'une fois les deux touches maintenues ensemble pendant toute la durée , passé ce point, il **ne
 peut plus être arrêté**.
 
 ---
@@ -195,10 +195,10 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Limites et responsabilité
 
-- La détection des touches repose sur `getevent` ; testez **toujours** en simulation sur votre
+- La détection des touches repose sur `getevent` , testez **toujours** en simulation sur votre
   appareil avant de passer en réel. Le démon lit tous les nœuds d'entrée, il ne dépend donc pas de
   deviner quel nœud porte les touches Volume.
-- Le sommeil profond écran éteint peut retarder un démon en espace utilisateur ; valider le geste en
+- Le sommeil profond écran éteint peut retarder un démon en espace utilisateur , valider le geste en
   DRY_RUN sur votre propre appareil (y compris écran éteint) est la façon de confirmer qu'il se
   comporte correctement là.
 - L'écriture du BCB et le crypto-effacement varient selon le fabricant/ROM. Le crypto-effacement
@@ -214,7 +214,7 @@ su -c 'rm -rf /data/adb/deadhand'
 ## Crédits
 
 Fork d'**abootloop** par [nedorazrab0](https://github.com/Magisk-Modules-Alt-Repo/abootloop),
-sous la licence MIT. L'échafaudage de détection des touches `getevent` en provient ; le déclencheur
+sous la licence MIT. L'échafaudage de détection des touches `getevent` en provient , le déclencheur
 à maintien de deux touches, le crypto-effacement, la réinitialisation d'usine et les garde-fous
 appartiennent à ce fork.
 
@@ -228,7 +228,7 @@ appartiennent à ce fork.
 - **[VDInfos](https://github.com/VD171/VD-Infos)** : un débogueur de méthodes d'appareil qui lit chaque élément via chaque méthode capable de le lire et les compare côte à côte.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)** : un moteur de mise à jour automatique incrémentale sans flash, intégré aux modules KernelSU/APatch/Magisk.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)** : le foyer et le catalogue de l'écosystème Android de VD171.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)** : un jeu de données d'empreintes `build.prop` Pixel (fork de @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)** : un jeu de données d'empreintes `build.prop` Pixel (fork de [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)** : utilisez Telegram comme stockage d'objets depuis une petite CLI Go.
 
 ## Contacts
@@ -246,7 +246,7 @@ appartiennent à ce fork.
 ## Licence
 
 deadhand est sous licence MIT, héritée d'abootloop en amont. Voir [LICENSE](LICENSE).
-Il est fourni SANS GARANTIE D'AUCUNE SORTE ; l'utilisation est entièrement à vos propres risques.
+Il est fourni SANS GARANTIE D'AUCUNE SORTE , l'utilisation est entièrement à vos propres risques.
 
 ## Marques
 

@@ -190,7 +190,7 @@ su -c 'rm -rf /data/adb/deadhand'
 
 ## Limitations and responsibility
 
-- Key detection relies on `getevent`; **always** test in simulation on your device before
+- Key detection relies on `getevent`, **always** test in simulation on your device before
   going live. The daemon reads all input nodes, so it does not depend on guessing which node
   carries the Volume keys.
 - Screen-off deep sleep can delay a userspace daemon. Validating the gesture in DRY_RUN on
@@ -220,7 +220,7 @@ hold trigger, the crypto-shred, the factory reset and the safety rails belong to
 - **[VDInfos](https://github.com/VD171/VD-Infos)**: a device method debugger that reads each item through every method that can read it and compares them side by side.
 - **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate)**: a flashless, incremental self-update engine embedded into KernelSU/APatch/Magisk modules.
 - **[VD-Modules](https://github.com/VD171/VD-Modules)**: the home and catalog of VD171's Android ecosystem.
-- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: a dataset of Pixel `build.prop` fingerprints (fork of @T3SL4).
+- **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: a dataset of Pixel `build.prop` fingerprints (fork of [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: use Telegram as an object store from a tiny Go CLI.
 
 ## Contacts

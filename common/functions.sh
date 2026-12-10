@@ -128,11 +128,25 @@ vibrate() {
 hold_check() {
   hs="${HOLD_SECONDS:-5}"
   case "${hs}" in ""|*[!0-9]*) hs=5;; esac
-  if timeout "${hs}" getevent -lq 2>/dev/null \
-       | grep -m1 -qE 'KEY_VOLUME(UP|DOWN)[[:space:]]+UP'; then
-    return 1   # a release event arrived within the window
+  # FAIL-SAFE: this gates an IRREVERSIBLE wipe, so FIRE requires POSITIVE proof that the
+  # full hold window elapsed with the combo never released. Any environment anomaly -
+  # timeout/getevent missing, getevent unable to start or exiting early (hotplug, no
+  # permission), or a release event - resolves to CANCEL, never to FIRE.
+  command -v timeout  >/dev/null 2>&1 || { log "hold_check: timeout unavailable -> cancel"; return 1; }
+  command -v getevent >/dev/null 2>&1 || { log "hold_check: getevent unavailable -> cancel"; return 1; }
+  _hc_out="/data/local/tmp/.deadhand.hc.$$"
+  timeout "${hs}" getevent -lq >"$_hc_out" 2>/dev/null
+  _hc_rc=$?
+  # timeout kills getevent with rc 124 EXACTLY when the full window elapsed; any other rc
+  # means the watch ended early (no proof the combo was held the whole time) -> cancel.
+  if [ "${_hc_rc}" != 124 ]; then
+    rm -f "$_hc_out"; log "hold_check: watch ended early (rc=${_hc_rc}) -> cancel"; return 1
   fi
-  return 0     # window elapsed with no release -> still held
+  if grep -m1 -qE 'KEY_VOLUME(UP|DOWN)[[:space:]]+UP' "$_hc_out" 2>/dev/null; then
+    rm -f "$_hc_out"; return 1   # a release arrived within the window -> cancel
+  fi
+  rm -f "$_hc_out"
+  return 0   # full window elapsed, no release -> genuinely held -> fire
 }
 
 # ---------------------------------------------------------------------------
