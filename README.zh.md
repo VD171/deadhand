@@ -209,7 +209,7 @@ su -c 'rm -rf /data/adb/deadhand'
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**：一个 Pixel `build.prop` 指纹数据集（[@T3SL4](https://github.com/0x11DFE) 的复刻）。
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**：通过一个小巧的 Go CLI 把 Telegram 当作对象存储来使用。
 
-## Contacts
+## 联系方式
 
 - https://vd171.ru
 - https://vd.priv8.ru

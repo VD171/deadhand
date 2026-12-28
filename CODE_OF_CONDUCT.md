@@ -47,10 +47,6 @@ channels, and whenever someone represents the project in public.
 
 ## Reporting
 
-Report a concern privately through any contact below. Reports are handled discreetly and in good faith.
-
-- Telegram : [@VD_Priv8](https://t.me/VD_Priv8)
-- Discord  : [@VD.Priv8](https://discord.com/users/1296831918989639721)
-- E-mail   : vd.priv8@pm.me
+Report a concern privately to the maintainer (see [SECURITY.md](SECURITY.md) for contact). Reports are handled discreetly and in good faith.
 
 This Code of Conduct is adapted in spirit from the [Contributor Covenant](https://www.contributor-covenant.org).

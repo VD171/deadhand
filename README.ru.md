@@ -186,7 +186,7 @@ su -c 'rm -rf /data/adb/deadhand'
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: набор отпечатков `build.prop` устройств Pixel (форк [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: используйте Telegram как объектное хранилище из крошечного CLI на Go.
 
-## Contacts
+## Контакты
 
 - https://vd171.ru
 - https://vd.priv8.ru

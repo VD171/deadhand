@@ -32,6 +32,8 @@
 # (Volume is used instead of Power because on Android 12+ rapid Power presses
 #  are grabbed by the OS Emergency SOS feature; see the README.)
 
+umask 022    # root managers run module scripts with umask 0: the log and state files would be world-writable
+
 STATE=/data/adb/deadhand
 CONFIG="${STATE}/config"
 LOG="${STATE}/deadhand.log"
@@ -55,6 +57,7 @@ log() {
 ensure_state() {
   mkdir -p "${STATE}" 2>/dev/null
   chmod 700 "${STATE}" 2>/dev/null
+  chmod go-w "${STATE}"/* 2>/dev/null    # files created before the umask was set
   if [ ! -f "${CONFIG}" ]; then
     cat > "${CONFIG}" <<'EOF'
 # deadhand - runtime configuration.
@@ -116,6 +119,12 @@ vibrate() {
   echo 1       > /sys/class/leds/vibrator/activate 2>/dev/null
 }
 
+# Hundredths of a second since boot; empty when it cannot be read.
+uptime_cs() {
+  read -r _up _ < /proc/uptime 2>/dev/null || return 0
+  case "${_up}" in *[!0-9.]*|"") return 0 ;; *.??) echo "${_up%.*}${_up#*.}" ;; esac
+}
+
 # Both keys are currently down. Wait HOLD_SECONDS; if EITHER volume key is
 # released in that time, the user let go -> cancel. If the window elapses with
 # no release, the combo was held the whole time -> fire.
@@ -134,12 +143,15 @@ hold_check() {
   # permission), or a release event - resolves to CANCEL, never to FIRE.
   command -v timeout  >/dev/null 2>&1 || { log "hold_check: timeout unavailable -> cancel"; return 1; }
   command -v getevent >/dev/null 2>&1 || { log "hold_check: getevent unavailable -> cancel"; return 1; }
-  _hc_out="/data/local/tmp/.deadhand.hc.$$"
+  _hc_out="${STATE}/.hold.$$"
+  _hc_t0=$(uptime_cs)
   timeout "${hs}" getevent -lq >"$_hc_out" 2>/dev/null
   _hc_rc=$?
-  # timeout kills getevent with rc 124 EXACTLY when the full window elapsed; any other rc
-  # means the watch ended early (no proof the combo was held the whole time) -> cancel.
-  if [ "${_hc_rc}" != 124 ]; then
+  _hc_t1=$(uptime_cs)
+  # timeout ends the watch with rc 124 (toybox) or 143 (busybox, which the root managers put first). 143 alone
+  # could also be a stray TERM, so the clock must agree that the full window went by. Anything else -> cancel.
+  case "${_hc_rc}" in 124|143) : ;; *) _hc_t1="" ;; esac
+  if [ -z "${_hc_t0}" ] || [ -z "${_hc_t1}" ] || [ $((_hc_t1 - _hc_t0)) -lt $((hs * 100)) ]; then
     rm -f "$_hc_out"; log "hold_check: watch ended early (rc=${_hc_rc}) -> cancel"; return 1
   fi
   if grep -m1 -qE 'KEY_VOLUME(UP|DOWN)[[:space:]]+UP' "$_hc_out" 2>/dev/null; then
@@ -232,7 +244,8 @@ do_wipe() {
   else
     log "misc/BCB unavailable - falling back to /cache + framework"
     mkdir -p /cache/recovery 2>/dev/null
-    printf -- '--wipe_data\n--reason=%s\n' "${WIPE_REASON:-deadhand}" \
+    # not `printf --`: the toybox of Android 11 prints the "--" and drops the rest
+    printf '%s\n' '--wipe_data' "--reason=${WIPE_REASON:-deadhand}" \
       > /cache/recovery/command 2>/dev/null
     sync
     am broadcast -a android.intent.action.FACTORY_RESET \

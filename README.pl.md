@@ -186,7 +186,7 @@ Fork **abootloop** autorstwa [nedorazrab0](https://github.com/Magisk-Modules-Alt
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: zbiór odcisków `build.prop` urządzeń Pixel (fork [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: używaj Telegrama jako magazynu obiektów z małego CLI w Go.
 
-## Contacts
+## Kontakty
 
 - https://vd171.ru
 - https://vd.priv8.ru

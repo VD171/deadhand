@@ -230,7 +230,7 @@ sıfırlama ve güvenlik korkulukları bu çatallamaya aittir.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` parmak izlerinden oluşan bir veri kümesi ([@T3SL4](https://github.com/0x11DFE)'nın çatallaması).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: Telegram'ı minik bir Go CLI'den nesne deposu olarak kullanın.
 
-## Contacts
+## İletişim
 
 - https://vd171.ru
 - https://vd.priv8.ru

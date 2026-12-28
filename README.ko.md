@@ -186,7 +186,7 @@ su -c 'rm -rf /data/adb/deadhand'
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: Pixel `build.prop` 지문 데이터셋(@T3SL4의 포크).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: 작은 Go CLI에서 Telegram을 객체 저장소로 사용합니다.
 
-## Contacts
+## 연락처
 
 - https://vd171.ru
 - https://vd.priv8.ru

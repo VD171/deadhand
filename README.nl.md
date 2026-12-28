@@ -186,7 +186,7 @@ Fork van **abootloop** door [nedorazrab0](https://github.com/Magisk-Modules-Alt-
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: een dataset van Pixel `build.prop`-vingerafdrukken (fork van [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: gebruik Telegram als objectopslag vanuit een kleine Go-CLI.
 
-## Contacts
+## Contacten
 
 - https://vd171.ru
 - https://vd.priv8.ru
@@ -206,7 +206,7 @@ deadhand is gelicentieerd onder de MIT-licentie, geërfd van upstream abootloop.
 
 Android, KernelSU, APatch en Magisk behoren toe aan hun respectieve eigenaren. Dit project is onafhankelijk en niet verbonden met of goedgekeurd door hen.
 
-## Tags
+## Labels
 
 `android` `root` `kernelsu` `apatch` `magisk` `security` `anti-theft` `panic` `wipe` `anti-forensics` `deadhand`
 

@@ -224,7 +224,7 @@ dvou kláves, crypto-shred, tovární nastavení a bezpečnostní pojistky patř
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: datová sada otisků `build.prop` zařízení Pixel (fork [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: používejte Telegram jako úložiště objektů z drobného Go CLI.
 
-## Contacts
+## Kontakty
 
 - https://vd171.ru
 - https://vd.priv8.ru

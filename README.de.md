@@ -237,7 +237,7 @@ Sicherheitsvorkehrungen gehören zu diesem Fork.
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: ein Datensatz von Pixel-`build.prop`-Fingerabdrücken (Fork von [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: nutze Telegram als Objektspeicher über eine winzige Go-CLI.
 
-## Contacts
+## Kontakte
 
 - https://vd171.ru
 - https://vd.priv8.ru

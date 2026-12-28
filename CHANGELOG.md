@@ -22,7 +22,18 @@
   ======================================================================
 -->
 
-###### v0.3.2
+## v0.3.3
+
+- fix(trigger): a completed hold was always read as cancelled when the module
+  ran under the BusyBox shell of the root manager, so the wipe never fired. The
+  gate now accepts the BusyBox exit code too, and only when the clock confirms
+  that the whole window went by.
+- fix(wipe fallback): the recovery command is written whole on Android 11.
+- The config, log and state files are no longer writable by other users.
+- The temporary file of the hold check lives in the module's own state folder.
+- Polished translations and native section headings in the READMEs.
+
+## v0.3.2
 
 - fix(trigger): the hold-window gate now fires only on positive proof of a
   full, uninterrupted hold, failing safe on any ambiguity.
@@ -30,7 +41,7 @@
   lands the See-also, banner and separator polish of the standardization pass.
 - No change to the crypto-shred or factory-reset logic.
 
-###### v0.3.1
+## v0.3.1
 
 - Fleet standardization pass: 21-language READMEs with a language switcher, a
   full top banner and a See-also section, the canonical contact banner, and the
@@ -38,7 +49,7 @@
 - Release asset renamed to `deadhand-<version>.zip`.
 - No change to the wipe logic.
 
-###### v0.3.0
+## v0.3.0
 
 - **Trigger changed to a hold-combo: HOLD Volume-Down + Volume-Up together for
   HOLD_SECONDS (default 5s).** Release either key before the time is up to
@@ -50,14 +61,14 @@
 - Config: `WINDOW_MS`/`DEBOUNCE_MS`/`ABORT_SECONDS` replaced by `HOLD_SECONDS`.
   Existing installs keep their config. `HOLD_SECONDS` defaults to 5 if absent.
 
-###### v0.2.0
+## v0.2.0
 
 - Trigger changed from Power to Volume-Down (VOL-) 4x. On Android 12+ rapid
   Power presses are grabbed by the OS Emergency SOS feature, so Power is
   unreliable and unsafe as a trigger. Detection reads all input nodes instead of
   guessing one.
 
-###### v0.1.0
+## v0.1.0
 
 - First release of deadhand (fork of nedorazrab0/abootloop).
 - Trigger: 4x Power presses (rapid) within a configurable window.

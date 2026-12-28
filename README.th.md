@@ -220,7 +220,7 @@ Fork ของ **abootloop** โดย [nedorazrab0](https://github.com/Magisk-M
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: ชุดข้อมูลลายนิ้วมือ `build.prop` ของ Pixel (fork ของ [@T3SL4](https://github.com/0x11DFE))
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: ใช้ Telegram เป็นที่เก็บออบเจกต์จาก Go CLI ขนาดจิ๋ว
 
-## Contacts
+## การติดต่อ
 
 - https://vd171.ru
 - https://vd.priv8.ru

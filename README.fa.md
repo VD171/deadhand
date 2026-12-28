@@ -223,7 +223,7 @@ su -c 'rm -rf /data/adb/deadhand'
 - **[@VictorGabriel7Dev/build.prop](https://github.com/VictorGabriel7Dev/build.prop)**: مجموعه‌داده‌ای از اثرانگشت‌های `build.prop` پیکسل (فورک [@T3SL4](https://github.com/0x11DFE)).
 - **[@VictorGabriel7Dev/mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: از Telegram به‌عنوان یک انباره‌ی شیء از طریق یک CLI کوچک Go استفاده کنید.
 
-## Contacts
+## تماس‌ها
 
 - https://vd171.ru
 - https://vd.priv8.ru
