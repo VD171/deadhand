@@ -32,7 +32,16 @@ echo "  deadhand - CATASTROPHIC, IRREVERSIBLE WIPE"
 echo "  Trigger: HOLD VOL- + VOL+ together for ${HOLD_SECONDS}s"
 echo "==================================================="
 
-if [ "${ARMED}" = "1" ]; then
+if [ "${CONFIG_OK}" != "1" ]; then
+  # Leave the file alone: an ARMED=1 written now would take effect unnoticed once the user fixes the error.
+  log "Action changed nothing: the config has an error"
+  echo "  [!] THE CONFIG HAS AN ERROR AND CANNOT BE LOADED."
+  echo "  >> Now: DISARMED while the error is there. Nothing was changed."
+  if grep -q '^ARMED=1' "${CONFIG}" 2>/dev/null; then
+    echo "  [!] The file says ARMED=1: fixing the error ARMS the module."
+  fi
+  echo "  Fix the file, or delete it to get the default one back."
+elif [ "${ARMED}" = "1" ]; then
   set_cfg ARMED 0
   load_cfg    # show what the file says, not what was asked
   echo "  Previous state: ARMED"

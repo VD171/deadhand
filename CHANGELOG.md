@@ -22,6 +22,12 @@
   ======================================================================
 -->
 
+## v0.3.5
+
+- fix(action): with an error elsewhere in the config, the button wrote `ARMED=1`
+  but said it had failed, so the module became armed once the error was fixed.
+  It now changes nothing and says what is wrong.
+
 ## v0.3.4
 
 **Update now if you use live mode (`DRY_RUN=0`).** In earlier versions the wipe

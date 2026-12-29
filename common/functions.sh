@@ -101,11 +101,11 @@ set_cfg() {
 # Load the config on top of the safe defaults. Only an exact ARMED=1 arms and only an exact DRY_RUN=0 goes live:
 # a missing file, a missing line, a typo or a stray CR all resolve to the safe side.
 load_cfg() {
-  ARMED=0; DRY_RUN=1; HOLD_SECONDS=5; WIPE_REASON=deadhand
-  # A syntax error would end the shell that sources the file, so a subshell tries it first.
-  case "$( ( . "${CONFIG}"; echo "loaded" ) 2>/dev/null )" in
+  ARMED=0; DRY_RUN=1; HOLD_SECONDS=5; WIPE_REASON=deadhand; CONFIG_OK=1
+  # A syntax error ends some shells and is skipped by others: check the syntax, then try the file in a subshell.
+  case "$( sh -n "${CONFIG}" 2>/dev/null && ( . "${CONFIG}"; echo "loaded" ) 2>/dev/null )" in
     *loaded) . "${CONFIG}" 2>/dev/null ;;
-    *) log "config unreadable -> disarmed, simulation" ;;
+    *) CONFIG_OK=0; log "config unreadable -> disarmed, simulation" ;;
   esac
   [ "${ARMED}" = "1" ] || ARMED=0
   [ "${DRY_RUN}" = "0" ] || DRY_RUN=1
