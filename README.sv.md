@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork av [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Magisk-/KernelSU-modul. En enda funktion: **radera enheten** när du
+> KernelSU-/APatch-/Magisk-modul. En enda funktion: **radera enheten** när du
 > **håller Volym ned + Volym upp intryckta tillsammans i 5 sekunder**.
 
 ---
@@ -113,7 +113,7 @@ avbryta.
 
 ## Installation
 
-1. Installera zip-filen via Magisk eller KernelSU (Moduler > Installera från lagring).
+1. Installera zip-filen via KernelSU, APatch eller Magisk (Moduler > Installera från lagring).
 2. Starta om. Daemonen startar själv vid uppstart (men **avaktiverad** och i **simulering**).
 
 Den frågar ingenting vid installationen och rör ingenting förrän den är aktiverad.
@@ -124,7 +124,7 @@ Den frågar ingenting vid installationen och rör ingenting förrän den är akt
 
 ### 1. Testa i simulering (obligatoriskt före skarpt läge)
 
-1. Aktivera den med knappen **Action** på modulskärmen i hanteraren (Magisk/KSU).
+1. Aktivera den med knappen **Action** på modulskärmen i hanteraren (KernelSU/APatch/Magisk).
    Eftersom `DRY_RUN=1` är detta säkert.
 2. Håll Volym ned + Volym upp tillsammans i 5 sekunder.
 3. Kontrollera loggen:
@@ -151,7 +151,7 @@ HOLD_SECONDS **enheten**.
 
 ### 3. Aktivera / avaktivera i vardagen
 
-Använd knappen **Action** på modulskärmen (Magisk/KSU). Den växlar mellan aktiverad/avaktiverad
+Använd knappen **Action** på modulskärmen (KernelSU/APatch/Magisk). Den växlar mellan aktiverad/avaktiverad
 och visar aktuellt tillstånd + de senaste loggraderna. Håll den **avaktiverad** när du inte är
 i en situation som motiverar risken.
 
@@ -165,7 +165,7 @@ Fil: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` aktiverar. Föredra Action-knappen. |
 | `DRY_RUN` | `1` | `1` simulerar (loggar bara). `0` = **skarpt läge, raderar**. |
-| `HOLD_SECONDS` | `5` | Hur länge båda volymtangenterna måste hållas tillsammans för att utlösas. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Hur länge båda volymtangenterna måste hållas tillsammans för att utlösas. |
 | `WIPE_REASON` | `deadhand` | Etikett som skrivs in i recovery-kommandot. |
 
 `ARMED` och `DRY_RUN` träder i kraft direkt. Ändrat `HOLD_SECONDS`? starta om (daemonen läser det vid uppstart).

@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork của [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Mô-đun Magisk / KernelSU. Chỉ một chức năng duy nhất: **xóa sạch thiết bị** khi bạn
+> Mô-đun KernelSU / APatch / Magisk. Chỉ một chức năng duy nhất: **xóa sạch thiết bị** khi bạn
 > **giữ đồng thời Giảm âm lượng + Tăng âm lượng trong 5 giây**.
 
 ---
@@ -115,7 +115,7 @@ ra để hủy.
 
 ## Cài đặt
 
-1. Cài tệp zip qua Magisk hoặc KernelSU (Modules > Install from storage).
+1. Cài tệp zip qua KernelSU, APatch hoặc Magisk (Modules > Install from storage).
 2. Khởi động lại. Daemon tự khởi động khi boot (nhưng ở trạng thái **đã tắt kích hoạt** và trong
    **mô phỏng**).
 
@@ -127,7 +127,7 @@ Nó không hỏi gì khi cài đặt và không chạm vào gì cho đến khi �
 
 ### 1. Kiểm tra trong chế độ mô phỏng (bắt buộc trước chế độ thực)
 
-1. Kích hoạt nó bằng nút **Action** trên màn hình mô-đun trong trình quản lý (Magisk/KSU).
+1. Kích hoạt nó bằng nút **Action** trên màn hình mô-đun trong trình quản lý (KernelSU/APatch/Magisk).
    Vì `DRY_RUN=1`, điều này an toàn.
 2. Giữ Giảm âm lượng + Tăng âm lượng cùng nhau trong 5 giây.
 3. Kiểm tra nhật ký:
@@ -154,7 +154,7 @@ bị**.
 
 ### 3. Kích hoạt / tắt kích hoạt hằng ngày
 
-Dùng nút **Action** trên màn hình mô-đun (Magisk/KSU). Nó chuyển đổi giữa đã kích hoạt/đã tắt
+Dùng nút **Action** trên màn hình mô-đun (KernelSU/APatch/Magisk). Nó chuyển đổi giữa đã kích hoạt/đã tắt
 kích hoạt và hiển thị trạng thái hiện tại + các dòng nhật ký gần nhất. Hãy giữ nó ở trạng thái
 **đã tắt kích hoạt** bất cứ khi nào bạn không ở trong tình huống đáng để chấp nhận rủi ro.
 
@@ -168,7 +168,7 @@ Tệp: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` kích hoạt. Nên dùng nút Action. |
 | `DRY_RUN` | `1` | `1` mô phỏng (chỉ ghi nhật ký). `0` = **chế độ thực, xóa sạch**. |
-| `HOLD_SECONDS` | `5` | Cả hai phím Âm lượng phải được giữ cùng nhau bao lâu để kích hoạt. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Cả hai phím Âm lượng phải được giữ cùng nhau bao lâu để kích hoạt. |
 | `WIPE_REASON` | `deadhand` | Nhãn được ghi vào lệnh recovery. |
 
 `ARMED` và `DRY_RUN` có hiệu lực ngay lập tức. Đã đổi `HOLD_SECONDS`? khởi động lại (daemon đọc nó khi boot).

@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork de [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Módulo Magisk / KernelSU. Una sola función: **borrar el dispositivo** cuando
+> Módulo KernelSU / APatch / Magisk. Una sola función: **borrar el dispositivo** cuando
 > **mantienes pulsados Bajar volumen + Subir volumen juntos durante 5 segundos**.
 
 ---
@@ -117,7 +117,7 @@ Suelta para cancelar.
 
 ## Instalación
 
-1. Instala el zip con Magisk o KernelSU (Módulos > Instalar desde almacenamiento).
+1. Instala el zip con KernelSU, APatch o Magisk (Módulos > Instalar desde almacenamiento).
 2. Reinicia. El daemon arranca por sí solo en el arranque (pero **desarmado** y en **simulación**).
 
 No pregunta nada al instalar y no toca nada hasta que se arma.
@@ -128,7 +128,7 @@ No pregunta nada al instalar y no toca nada hasta que se arma.
 
 ### 1. Probar en simulación (obligatorio antes del modo real)
 
-1. Ármalo con el botón **Action** en la pantalla del módulo en el gestor (Magisk/KSU).
+1. Ármalo con el botón **Action** en la pantalla del módulo en el gestor (KernelSU/APatch/Magisk).
    Como `DRY_RUN=1`, esto es seguro.
 2. Mantén pulsados Bajar volumen + Subir volumen juntos durante 5 segundos.
 3. Revisa el registro:
@@ -155,7 +155,7 @@ A partir de aquí, con el módulo **armado**, mantener la combinación durante H
 
 ### 3. Armar / desarmar en el día a día
 
-Usa el botón **Action** en la pantalla del módulo (Magisk/KSU). Alterna entre
+Usa el botón **Action** en la pantalla del módulo (KernelSU/APatch/Magisk). Alterna entre
 armado/desarmado y muestra el estado actual + las últimas líneas del registro. Mantenlo
 **desarmado** siempre que no estés en una situación que justifique el riesgo.
 
@@ -169,7 +169,7 @@ Archivo: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` arma. Prefiere el botón Action. |
 | `DRY_RUN` | `1` | `1` simula (solo registra). `0` = **modo real, borra**. |
-| `HOLD_SECONDS` | `5` | Cuánto tiempo deben mantenerse juntas ambas teclas de volumen para dispararse. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Cuánto tiempo deben mantenerse juntas ambas teclas de volumen para dispararse. |
 | `WIPE_REASON` | `deadhand` | Etiqueta escrita en el comando de recovery. |
 
 `ARMED` y `DRY_RUN` surten efecto al momento. ¿Cambiaste `HOLD_SECONDS`? reinicia (el daemon lo lee en el arranque).

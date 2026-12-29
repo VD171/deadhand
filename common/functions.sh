@@ -69,10 +69,10 @@ ensure_state() {
 #          Release either key before the time is up to cancel.
 #
 # ARMED : 0 = disarmed (holding the combo does NOTHING). 1 = armed.
-#         Prefer arming/disarming from the manager Action button (Magisk/KSU).
-# DRY_RUN : 1 = simulate (only vibrates and logs "WOULD WIPE NOW"; no wipe).
+#         Prefer arming/disarming from the manager Action button (KernelSU/APatch/Magisk).
+# DRY_RUN : anything but 0 = simulate (only vibrates and logs "WOULD WIPE NOW"; no wipe).
 #           0 = LIVE MODE. Holding the combo for HOLD_SECONDS WIPES the device.
-# HOLD_SECONDS : how long both keys must be held together to fire.
+# HOLD_SECONDS : how long both keys must be held together to fire (3 or more).
 # WIPE_REASON : label written into the recovery command (trace in the wipe log).
 #
 # Changed HOLD_SECONDS? reboot (the daemon reads it at start). ARMED and DRY_RUN
@@ -96,6 +96,24 @@ set_cfg() {
   else
     echo "${k}=${v}" >> "${CONFIG}"
   fi
+}
+
+# Load the config on top of the safe defaults. Only an exact ARMED=1 arms and only an exact DRY_RUN=0 goes live:
+# a missing file, a missing line, a typo or a stray CR all resolve to the safe side.
+load_cfg() {
+  ARMED=0; DRY_RUN=1; HOLD_SECONDS=5; WIPE_REASON=deadhand
+  # A syntax error would end the shell that sources the file, so a subshell tries it first.
+  case "$( ( . "${CONFIG}"; echo "loaded" ) 2>/dev/null )" in
+    *loaded) . "${CONFIG}" 2>/dev/null ;;
+    *) log "config unreadable -> disarmed, simulation" ;;
+  esac
+  [ "${ARMED}" = "1" ] || ARMED=0
+  [ "${DRY_RUN}" = "0" ] || DRY_RUN=1
+  while : ; do case "${HOLD_SECONDS}" in 0?*) HOLD_SECONDS="${HOLD_SECONDS#0}" ;; *) break ;; esac; done
+  case "${HOLD_SECONDS}" in
+    ""|*[!0-9]*|????*) log "HOLD_SECONDS is not a valid number -> 5"; HOLD_SECONDS=5 ;;
+    0|1|2)             log "HOLD_SECONDS=${HOLD_SECONDS} is too short -> 3"; HOLD_SECONDS=3 ;;
+  esac
 }
 
 # ---------------------------------------------------------------------------
@@ -125,40 +143,51 @@ uptime_cs() {
   case "${_up}" in *[!0-9.]*|"") return 0 ;; *.??) echo "${_up%.*}${_up#*.}" ;; esac
 }
 
-# Both keys are currently down. Wait HOLD_SECONDS; if EITHER volume key is
-# released in that time, the user let go -> cancel. If the window elapses with
-# no release, the combo was held the whole time -> fire.
-# Returns 0 = held the full window (fire), 1 = released early (cancel).
+# 0 = the kernel says BOTH volume keys are down right now. `getevent -lp` marks a pressed key with "*" (EVIOCGKEY).
+# An event only says what happened, maybe seconds ago; the wipe depends on what is true now.
+both_down() {
+  _bd=$(timeout 3 getevent -lp 2>/dev/null)
+  case "${_bd}" in *"KEY_VOLUMEUP*"*) : ;; *) return 1 ;; esac
+  case "${_bd}" in *"KEY_VOLUMEDOWN*"*) return 0 ;; esac
+  return 1
+}
+
+# Wait HOLD_SECONDS with both keys down.
+# Returns 0 = held the full window (fire), 1 = anything else (cancel).
 #
-# Why a second getevent stream: during a static hold NO events flow, so we
-# cannot measure the elapsed time by reading events. `timeout` provides the
-# clock; grep provides the early-release abort. evdev broadcasts to every
-# reader, so this stream sees the release even though the main loop also reads.
+# FAIL-SAFE: this gates an IRREVERSIBLE wipe, so FIRE requires POSITIVE proof:
+#   1. both keys are down when the window opens, every second and when it closes (kernel state; the getevent of
+#      Android 9 buffers its output, so there the event stream alone would miss a release);
+#   2. no volume key was pressed or released in between (event stream);
+#   3. the clock confirms that the whole window went by.
+# Any anomaly (tool missing, getevent exiting early, no permission) resolves to CANCEL.
 hold_check() {
-  hs="${HOLD_SECONDS:-5}"
-  case "${hs}" in ""|*[!0-9]*) hs=5;; esac
-  # FAIL-SAFE: this gates an IRREVERSIBLE wipe, so FIRE requires POSITIVE proof that the
-  # full hold window elapsed with the combo never released. Any environment anomaly -
-  # timeout/getevent missing, getevent unable to start or exiting early (hotplug, no
-  # permission), or a release event - resolves to CANCEL, never to FIRE.
   command -v timeout  >/dev/null 2>&1 || { log "hold_check: timeout unavailable -> cancel"; return 1; }
   command -v getevent >/dev/null 2>&1 || { log "hold_check: getevent unavailable -> cancel"; return 1; }
   _hc_out="${STATE}/.hold.$$"
   _hc_t0=$(uptime_cs)
-  timeout "${hs}" getevent -lq >"$_hc_out" 2>/dev/null
-  _hc_rc=$?
+  both_down || return 1
+  timeout "${HOLD_SECONDS}" getevent -lq >"$_hc_out" 2>/dev/null &
+  _hc_w=$!; _hc_n=1; _hc_ok=1
+  while [ "${_hc_n}" -lt "${HOLD_SECONDS}" ]; do
+    sleep 1; both_down || { _hc_ok=0; break; }
+    _hc_n=$((_hc_n + 1))
+  done
+  wait "${_hc_w}"; _hc_rc=$?
   _hc_t1=$(uptime_cs)
   # timeout ends the watch with rc 124 (toybox) or 143 (busybox, which the root managers put first). 143 alone
   # could also be a stray TERM, so the clock must agree that the full window went by. Anything else -> cancel.
   case "${_hc_rc}" in 124|143) : ;; *) _hc_t1="" ;; esac
-  if [ -z "${_hc_t0}" ] || [ -z "${_hc_t1}" ] || [ $((_hc_t1 - _hc_t0)) -lt $((hs * 100)) ]; then
+  if [ -z "${_hc_t0}" ] || [ -z "${_hc_t1}" ] || [ $((_hc_t1 - _hc_t0)) -lt $((HOLD_SECONDS * 100)) ]; then
     rm -f "$_hc_out"; log "hold_check: watch ended early (rc=${_hc_rc}) -> cancel"; return 1
   fi
-  if grep -m1 -qE 'KEY_VOLUME(UP|DOWN)[[:space:]]+UP' "$_hc_out" 2>/dev/null; then
-    rm -f "$_hc_out"; return 1   # a release arrived within the window -> cancel
+  [ "${_hc_ok}" = 1 ] || { rm -f "$_hc_out"; return 1; }
+  # A key that stays down only repeats. DOWN counts too: it means the key had been released before.
+  if [ ! -f "$_hc_out" ] || grep -qE 'KEY_VOLUME(UP|DOWN)[[:space:]]+(UP|DOWN)' "$_hc_out" 2>/dev/null; then
+    rm -f "$_hc_out"; return 1
   fi
   rm -f "$_hc_out"
-  return 0   # full window elapsed, no release -> genuinely held -> fire
+  both_down
 }
 
 # ---------------------------------------------------------------------------
@@ -219,8 +248,9 @@ write_bcb() {
     dd if=/dev/zero bs=1 count=19 2>/dev/null   # pad command[32]
     dd if=/dev/zero bs=1 count=32 2>/dev/null   # status[32]
     printf 'recovery\n--wipe_data\n--reason=%s\n' "${WIPE_REASON:-deadhand}"
+    dd if=/dev/zero bs=1 count=768 2>/dev/null  # clear what an older command left in recovery[768]
   } > "${tmp}" 2>/dev/null
-  dd if="${tmp}" of="${misc}" bs=1 conv=notrunc 2>/dev/null || { rm -f "${tmp}"; return 1; }
+  dd if="${tmp}" of="${misc}" bs=1 count=832 conv=notrunc 2>/dev/null || { rm -f "${tmp}"; return 1; }
   rm -f "${tmp}" 2>/dev/null
   log "BCB written to ${misc}"
   return 0
@@ -257,14 +287,14 @@ do_wipe() {
 # Called when the combo has been held for the full HOLD_SECONDS.
 trigger_sequence() {
   # Read fresh ARMED/DRY_RUN from disk (they take effect live).
-  . "${CONFIG}" 2>/dev/null
+  load_cfg
   if [ "${ARMED}" != "1" ]; then
     log "combo held, but DISARMED - ignored"
     return 0
   fi
-  log "TRIGGER: combo held for ${HOLD_SECONDS:-5}s (armed)"
-  if [ "${DRY_RUN}" = "1" ]; then
-    log "DRY_RUN=1 -> WOULD WIPE NOW (no action taken)"
+  log "TRIGGER: combo held (armed)"
+  if [ "${DRY_RUN}" != "0" ]; then
+    log "DRY_RUN -> WOULD WIPE NOW (no action taken)"
     vibrate 120; vibrate 120
     return 0
   fi
@@ -278,42 +308,35 @@ trigger_sequence() {
 
 run_daemon() {
   ensure_state
-  . "${CONFIG}" 2>/dev/null
+  load_cfg
 
-  # Single instance.
-  if [ -f "${PIDFILE}" ] && kill -0 "$(cat "${PIDFILE}" 2>/dev/null)" 2>/dev/null; then
-    log "daemon already running (pid $(cat "${PIDFILE}")) - exiting"
+  # Single instance. The pid only counts within the boot that wrote it: after a reboot the number may belong to anything.
+  _boot=""; read -r _boot < /proc/sys/kernel/random/boot_id 2>/dev/null
+  _opid=""; _oboot=""; [ -f "${PIDFILE}" ] && read -r _opid _oboot < "${PIDFILE}" 2>/dev/null
+  if [ -n "${_opid}" ] && [ -n "${_boot}" ] && [ "${_oboot}" = "${_boot}" ] && kill -0 "${_opid}" 2>/dev/null; then
+    log "daemon already running (pid ${_opid}) - exiting"
     return 0
   fi
-  echo $$ > "${PIDFILE}"
-  log "daemon started (pid $$); volume nodes: $(list_volume_nodes | tr '\n' ' ')"
+  _pid=$$; read -r _pid _ < /proc/self/stat 2>/dev/null    # $$ would be the script that started this subshell
+  echo "${_pid} ${_boot}" > "${PIDFILE}"
+  log "daemon started (pid ${_pid}); volume nodes: $(list_volume_nodes | tr '\n' ' ')"
 
   while : ; do
-    # Read ALL input devices and track the pressed state of both volume keys.
-    # Reading every node (instead of guessing one) avoids the wrong-node trap:
-    # KEY_VOLUME* is advertised by several devices. Non-matching events cost
-    # only a case test and never fork. The while body runs in the same subshell,
-    # so vd/vu persist across events.
+    # Read ALL input devices: KEY_VOLUME* is advertised by several nodes, so guessing one picks the wrong node.
+    # An event is only the wake-up call. Whether the keys are down is asked to the kernel, because the events of
+    # a cancelled window stay queued in this pipe and are read later, when they are no longer true.
     getevent -lq 2>/dev/null | while IFS= read -r line; do
       case "${line}" in
-        *KEY_VOLUMEDOWN*DOWN*) vd=1 ;;
-        *KEY_VOLUMEDOWN*UP*)   vd=0 ;;
-        *KEY_VOLUMEUP*DOWN*)   vu=1 ;;
-        *KEY_VOLUMEUP*UP*)     vu=0 ;;
+        *KEY_VOLUMEDOWN*DOWN*|*KEY_VOLUMEUP*DOWN*) : ;;
         *) continue ;;
       esac
-
-      # Both keys down right now? Start the hold check.
-      if [ "${vd:-0}" = 1 ] && [ "${vu:-0}" = 1 ]; then
-        log "VOL- + VOL+ down; hold ${HOLD_SECONDS:-5}s to trigger (release cancels)"
-        vibrate 150
-        if hold_check; then
-          vd=0; vu=0
-          trigger_sequence
-        else
-          log "combo released early - cancelled"
-          vd=0; vu=0
-        fi
+      both_down || continue
+      log "VOL- + VOL+ down; hold ${HOLD_SECONDS}s to trigger (release cancels)"
+      vibrate 150
+      if hold_check; then
+        trigger_sequence
+      else
+        log "combo released early - cancelled"
       fi
     done
     # getevent died (hotplug/error): restart without a busy-loop.

@@ -34,7 +34,7 @@
 # deadhand
 
 > [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop)（MIT）のフォーク。
-> Magisk / KernelSU モジュール。唯一の機能: **音量ダウン + 音量アップを一緒に5秒間押し続ける**と
+> KernelSU / APatch / Magisk モジュール。唯一の機能: **音量ダウン + 音量アップを一緒に5秒間押し続ける**と
 > **デバイスを消去する**。
 
 ---
@@ -111,7 +111,7 @@
 
 ## インストール
 
-1. Magisk または KernelSU 経由で zip をインストールします（Modules > Install from storage）。
+1. KernelSU、APatch または Magisk 経由で zip をインストールします（Modules > Install from storage）。
 2. 再起動します。デーモンは起動時に自動で開始します（ただし**解除済み**かつ**シミュレーション**）。
 
 インストール時には何も尋ねず、アームされるまで何にも手を付けません。
@@ -122,7 +122,7 @@
 
 ### 1. シミュレーションでのテスト（ライブモードの前に必須）
 
-1. マネージャ（Magisk/KSU）のモジュール画面にある **Action** ボタンでアームします。
+1. マネージャ（KernelSU/APatch/Magisk）のモジュール画面にある **Action** ボタンでアームします。
    `DRY_RUN=1` なので、これは安全です。
 2. 音量ダウン + 音量アップを一緒に5秒間押し続けます。
 3. ログを確認します:
@@ -149,7 +149,7 @@ su -c 'sed -i "s/^DRY_RUN=.*/DRY_RUN=0/" /data/adb/deadhand/config'
 
 ### 3. 日常でのアーム / 解除
 
-モジュール画面（Magisk/KSU）の **Action** ボタンを使います。アーム済み/解除済みを切り替え、現在の
+モジュール画面（KernelSU/APatch/Magisk）の **Action** ボタンを使います。アーム済み/解除済みを切り替え、現在の
 状態 + 直近のログ行を表示します。リスクを正当化する状況にないときは常に**解除済み**にしておいてく
 ださい。
 
@@ -163,7 +163,7 @@ su -c 'sed -i "s/^DRY_RUN=.*/DRY_RUN=0/" /data/adb/deadhand/config'
 |---|---|---|
 | `ARMED` | `0` | `1` でアーム。Action ボタンを推奨します。 |
 | `DRY_RUN` | `1` | `1` でシミュレート（ログのみ）。`0` = **ライブモード、消去する**。 |
-| `HOLD_SECONDS` | `5` | 発動のために両方の音量キーを一緒に押し続ける時間。 |
+| `HOLD_SECONDS` | `5` (≥ 3) | 発動のために両方の音量キーを一緒に押し続ける時間。 |
 | `WIPE_REASON` | `deadhand` | recovery コマンドに書き込まれるラベル。 |
 
 `ARMED` と `DRY_RUN` は即時に反映されます。`HOLD_SECONDS` を変更した? 再起動してください（デーモン

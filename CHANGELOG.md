@@ -22,6 +22,25 @@
   ======================================================================
 -->
 
+## v0.3.4
+
+**Update now if you use live mode (`DRY_RUN=0`).** In earlier versions the wipe
+could fire with the keys already released.
+
+- fix(trigger): two short taps, or one very quick tap, could wipe the device.
+  Key events of a cancelled hold stayed queued and were read later as if they
+  were current. The module now asks the kernel whether both keys are down: when
+  the window opens, every second and when it closes.
+- fix(config): only an exact `DRY_RUN=0` goes live. An empty value, a typo, a
+  missing line or a file saved with Windows line endings used to count as live.
+- fix(service): an armed module could stay inactive after a reboot, when the
+  saved process number belonged to another process.
+- fix(config): `HOLD_SECONDS` accepts leading zeros, and its minimum is 3.
+- fix(action): shows the state read back from the file, and says so when it
+  could not arm or disarm.
+- fix(install): an update keeps your config and now tells whether it is armed.
+- fix(recovery): leftovers of an older recovery command are cleared.
+
 ## v0.3.3
 
 - fix(trigger): a completed hold was always read as cancelled when the module

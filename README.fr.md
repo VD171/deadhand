@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork de [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Module Magisk / KernelSU. Une seule fonction : **effacer l'appareil** quand vous
+> Module KernelSU / APatch / Magisk. Une seule fonction : **effacer l'appareil** quand vous
 > **maintenez Volume-Bas + Volume-Haut ensemble pendant 5 secondes**.
 
 ---
@@ -115,7 +115,7 @@ Relâchez pour annuler.
 
 ## Installation
 
-1. Installez le zip via Magisk ou KernelSU (Modules > Installer depuis le stockage).
+1. Installez le zip via KernelSU, APatch ou Magisk (Modules > Installer depuis le stockage).
 2. Redémarrez. Le démon démarre tout seul au boot (mais **désarmé** et en **simulation**).
 
 Il ne demande rien à l'installation et ne touche à rien tant qu'il n'est pas armé.
@@ -126,7 +126,7 @@ Il ne demande rien à l'installation et ne touche à rien tant qu'il n'est pas a
 
 ### 1. Tester en simulation (obligatoire avant le mode réel)
 
-1. Armez-le avec le bouton **Action** sur l'écran du module dans le gestionnaire (Magisk/KSU).
+1. Armez-le avec le bouton **Action** sur l'écran du module dans le gestionnaire (KernelSU/APatch/Magisk).
    Comme `DRY_RUN=1`, c'est sans danger.
 2. Maintenez Volume-Bas + Volume-Haut ensemble pendant 5 secondes.
 3. Vérifiez le journal :
@@ -153,7 +153,7 @@ l'appareil**.
 
 ### 3. Armer / désarmer au quotidien
 
-Utilisez le bouton **Action** sur l'écran du module (Magisk/KSU). Il bascule armé/désarmé et affiche
+Utilisez le bouton **Action** sur l'écran du module (KernelSU/APatch/Magisk). Il bascule armé/désarmé et affiche
 l'état actuel + les dernières lignes du journal. Gardez-le **désarmé** chaque fois que vous n'êtes
 pas dans une situation qui justifie le risque.
 
@@ -167,7 +167,7 @@ Fichier : `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` arme. Préférez le bouton Action. |
 | `DRY_RUN` | `1` | `1` simule (journalise seulement). `0` = **mode réel, efface**. |
-| `HOLD_SECONDS` | `5` | Durée pendant laquelle les deux touches Volume doivent être maintenues ensemble pour déclencher. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Durée pendant laquelle les deux touches Volume doivent être maintenues ensemble pour déclencher. |
 | `WIPE_REASON` | `deadhand` | Étiquette écrite dans la commande du recovery. |
 
 `ARMED` et `DRY_RUN` prennent effet immédiatement. `HOLD_SECONDS` modifié ? redémarrez (le démon le

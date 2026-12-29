@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork van [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Magisk / KernelSU-module. Eén enkele functie: **het apparaat wissen** wanneer je
+> KernelSU / APatch / Magisk-module. Eén enkele functie: **het apparaat wissen** wanneer je
 > **Volume-omlaag + Volume-omhoog samen 5 seconden ingedrukt houdt**.
 
 ---
@@ -91,7 +91,7 @@ Het apparaat trilt één keer wanneer het beide toetsen omlaag ziet gaan (je sig
 
 ## Installatie
 
-1. Installeer de zip via Magisk of KernelSU (Modules > Installeren vanaf opslag).
+1. Installeer de zip via KernelSU, APatch of Magisk (Modules > Installeren vanaf opslag).
 2. Herstart. De daemon start vanzelf bij het opstarten (maar **niet scherp** en in **simulatie**).
 
 Het vraagt niets tijdens de installatie en raakt niets aan totdat het scherp is geschakeld.
@@ -102,7 +102,7 @@ Het vraagt niets tijdens de installatie en raakt niets aan totdat het scherp is 
 
 ### 1. Testen in simulatie (verplicht vóór de live-modus)
 
-1. Schakel het scherp met de knop **Action** op het modulescherm in de manager (Magisk/KSU). Omdat `DRY_RUN=1`, is dit veilig.
+1. Schakel het scherp met de knop **Action** op het modulescherm in de manager (KernelSU/APatch/Magisk). Omdat `DRY_RUN=1`, is dit veilig.
 2. Houd Volume-omlaag + Volume-omhoog 5 seconden samen ingedrukt.
 3. Controleer het log:
 
@@ -124,7 +124,7 @@ Vanaf nu, met de module **scherp geschakeld**, **wist** het de combinatie HOLD_S
 
 ### 3. Dagelijks scherp schakelen / uitschakelen
 
-Gebruik de knop **Action** op het modulescherm (Magisk/KSU). Deze wisselt tussen scherp/niet scherp en toont de huidige staat + de laatste logregels. Houd het **niet scherp** wanneer je niet in een situatie zit die het risico rechtvaardigt.
+Gebruik de knop **Action** op het modulescherm (KernelSU/APatch/Magisk). Deze wisselt tussen scherp/niet scherp en toont de huidige staat + de laatste logregels. Houd het **niet scherp** wanneer je niet in een situatie zit die het risico rechtvaardigt.
 
 ---
 
@@ -136,7 +136,7 @@ Bestand: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` schakelt scherp. Geef de voorkeur aan de Action-knop. |
 | `DRY_RUN` | `1` | `1` simuleert (logt alleen). `0` = **live-modus, wist**. |
-| `HOLD_SECONDS` | `5` | Hoe lang beide volumetoetsen samen ingedrukt moeten blijven om af te gaan. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Hoe lang beide volumetoetsen samen ingedrukt moeten blijven om af te gaan. |
 | `WIPE_REASON` | `deadhand` | Label dat in het recovery-commando wordt geschreven. |
 
 `ARMED` en `DRY_RUN` worden direct van kracht. `HOLD_SECONDS` gewijzigd? herstart (de daemon leest het bij het opstarten).

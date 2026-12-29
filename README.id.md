@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork dari [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Modul Magisk / KernelSU. Satu-satunya fungsi: **menghapus perangkat** ketika Anda
+> Modul KernelSU / APatch / Magisk. Satu-satunya fungsi: **menghapus perangkat** ketika Anda
 > **menahan Volume-Bawah + Volume-Atas bersamaan selama 5 detik**.
 
 ---
@@ -116,7 +116,7 @@ untuk membatalkan.
 
 ## Pemasangan
 
-1. Pasang zip melalui Magisk atau KernelSU (Modules > Install from storage).
+1. Pasang zip melalui KernelSU, APatch atau Magisk (Modules > Install from storage).
 2. Reboot. Daemon mulai dengan sendirinya saat boot (tetapi **tidak aktif** dan dalam **simulasi**).
 
 Ia tidak meminta apa pun saat pemasangan dan tidak menyentuh apa pun sampai ia diaktifkan.
@@ -127,7 +127,7 @@ Ia tidak meminta apa pun saat pemasangan dan tidak menyentuh apa pun sampai ia d
 
 ### 1. Uji dalam simulasi (wajib sebelum mode langsung)
 
-1. Aktifkan dengan tombol **Action** pada layar modul di pengelola (Magisk/KSU).
+1. Aktifkan dengan tombol **Action** pada layar modul di pengelola (KernelSU/APatch/Magisk).
    Karena `DRY_RUN=1`, ini aman.
 2. Tahan Volume-Bawah + Volume-Atas bersamaan selama 5 detik.
 3. Periksa log:
@@ -154,7 +154,7 @@ perangkat**.
 
 ### 3. Mengaktifkan / menonaktifkan sehari-hari
 
-Gunakan tombol **Action** pada layar modul (Magisk/KSU). Ia mengalihkan aktif/tidak aktif dan
+Gunakan tombol **Action** pada layar modul (KernelSU/APatch/Magisk). Ia mengalihkan aktif/tidak aktif dan
 menampilkan keadaan saat ini + baris log terakhir. Biarkan ia **tidak aktif** kapan pun Anda tidak
 berada dalam situasi yang membenarkan risikonya.
 
@@ -168,7 +168,7 @@ Berkas: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` mengaktifkan. Lebih baik gunakan tombol Action. |
 | `DRY_RUN` | `1` | `1` menyimulasikan (hanya mencatat log). `0` = **mode langsung, menghapus**. |
-| `HOLD_SECONDS` | `5` | Berapa lama kedua tombol Volume harus ditahan bersamaan agar terpicu. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Berapa lama kedua tombol Volume harus ditahan bersamaan agar terpicu. |
 | `WIPE_REASON` | `deadhand` | Label yang ditulis ke dalam perintah recovery. |
 
 `ARMED` dan `DRY_RUN` berlaku secara langsung. Mengubah `HOLD_SECONDS`? reboot (daemon membacanya

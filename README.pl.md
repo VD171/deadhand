@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Moduł Magisk / KernelSU. Jedna jedyna funkcja: **wyczyszczenie urządzenia**, gdy
+> Moduł KernelSU / APatch / Magisk. Jedna jedyna funkcja: **wyczyszczenie urządzenia**, gdy
 > **przytrzymasz jednocześnie Przyciszanie + Pogłaśnianie przez 5 sekund**.
 
 ---
@@ -91,7 +91,7 @@ Urządzenie wibruje raz, gdy wykryje wciśnięcie obu przycisków (sygnał, że 
 
 ## Instalacja
 
-1. Zainstaluj zip przez Magisk lub KernelSU (Moduły > Zainstaluj z pamięci).
+1. Zainstaluj zip przez KernelSU, APatch lub Magisk (Moduły > Zainstaluj z pamięci).
 2. Uruchom ponownie. Demon startuje samodzielnie przy rozruchu (ale **rozbrojony** i w **symulacji**).
 
 Podczas instalacji o nic nie pyta i niczego nie dotyka, dopóki nie zostanie uzbrojony.
@@ -102,7 +102,7 @@ Podczas instalacji o nic nie pyta i niczego nie dotyka, dopóki nie zostanie uzb
 
 ### 1. Test w symulacji (obowiązkowy przed trybem aktywnym)
 
-1. Uzbrój go przyciskiem **Action** na ekranie modułu w menedżerze (Magisk/KSU). Ponieważ `DRY_RUN=1`, jest to bezpieczne.
+1. Uzbrój go przyciskiem **Action** na ekranie modułu w menedżerze (KernelSU/APatch/Magisk). Ponieważ `DRY_RUN=1`, jest to bezpieczne.
 2. Przytrzymaj jednocześnie Przyciszanie + Pogłaśnianie przez 5 sekund.
 3. Sprawdź log:
 
@@ -124,7 +124,7 @@ Od tej chwili, przy module **uzbrojonym**, przytrzymanie kombinacji przez HOLD_S
 
 ### 3. Codzienne uzbrajanie / rozbrajanie
 
-Użyj przycisku **Action** na ekranie modułu (Magisk/KSU). Przełącza on uzbrojony/rozbrojony i pokazuje bieżący stan + ostatnie wiersze logu. Trzymaj go **rozbrojonym**, gdy nie jesteś w sytuacji uzasadniającej ryzyko.
+Użyj przycisku **Action** na ekranie modułu (KernelSU/APatch/Magisk). Przełącza on uzbrojony/rozbrojony i pokazuje bieżący stan + ostatnie wiersze logu. Trzymaj go **rozbrojonym**, gdy nie jesteś w sytuacji uzasadniającej ryzyko.
 
 ---
 
@@ -136,7 +136,7 @@ Plik: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` uzbraja. Preferuj przycisk Action. |
 | `DRY_RUN` | `1` | `1` symuluje (tylko loguje). `0` = **tryb aktywny, czyści**. |
-| `HOLD_SECONDS` | `5` | Jak długo oba przyciski głośności muszą być przytrzymane razem, aby zadziałać. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Jak długo oba przyciski głośności muszą być przytrzymane razem, aby zadziałać. |
 | `WIPE_REASON` | `deadhand` | Etykieta zapisywana w poleceniu recovery. |
 
 `ARMED` i `DRY_RUN` działają od razu. Zmieniłeś `HOLD_SECONDS`? uruchom ponownie (demon odczytuje to przy rozruchu).

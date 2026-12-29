@@ -34,7 +34,7 @@
 # deadhand
 
 > [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT) çatallaması.
-> Magisk / KernelSU modülü. Tek bir işlevi var: **Sesi Kıs + Sesi Aç tuşlarını 5 saniye
+> KernelSU / APatch / Magisk modülü. Tek bir işlevi var: **Sesi Kıs + Sesi Aç tuşlarını 5 saniye
 > boyunca birlikte basılı tuttuğunuzda** **cihazı temizlemek**.
 
 ---
@@ -116,7 +116,7 @@ dair işaretiniz). Tüm süre boyunca basılı tutmaya devam ederseniz tekrar ti
 
 ## Kurulum
 
-1. Zip'i Magisk veya KernelSU aracılığıyla kurun (Modüller > Depolamadan kur).
+1. Zip'i KernelSU, APatch veya Magisk aracılığıyla kurun (Modüller > Depolamadan kur).
 2. Yeniden başlatın. Arka plan hizmeti (daemon) açılışta kendiliğinden başlar (ancak **devre
    dışı** ve **simülasyonda**).
 
@@ -128,7 +128,7 @@ Kurulum sırasında hiçbir şey sormaz ve etkinleştirilene kadar hiçbir şeye
 
 ### 1. Simülasyonda test edin (canlı moddan önce zorunlu)
 
-1. Yöneticideki (Magisk/KSU) modül ekranındaki **Action** düğmesiyle etkinleştirin.
+1. Yöneticideki (KernelSU/APatch/Magisk) modül ekranındaki **Action** düğmesiyle etkinleştirin.
    `DRY_RUN=1` olduğundan bu güvenlidir.
 2. Sesi Kıs + Sesi Aç tuşlarını 5 saniye boyunca birlikte basılı tutun.
 3. Günlüğü kontrol edin:
@@ -155,7 +155,7 @@ temizler**.
 
 ### 3. Günlük kullanımda etkinleştirme / devre dışı bırakma
 
-Modül ekranındaki (Magisk/KSU) **Action** düğmesini kullanın. Etkin/devre dışı arasında geçiş
+Modül ekranındaki (KernelSU/APatch/Magisk) **Action** düğmesini kullanın. Etkin/devre dışı arasında geçiş
 yapar ve mevcut durumu + son günlük satırlarını gösterir. Riski haklı çıkaran bir durumda
 olmadığınız her zaman onu **devre dışı** tutun.
 
@@ -169,7 +169,7 @@ Dosya: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` etkinleştirir. Action düğmesini tercih edin. |
 | `DRY_RUN` | `1` | `1` simüle eder (yalnızca günlükler). `0` = **canlı mod, temizler**. |
-| `HOLD_SECONDS` | `5` | Çalışması için her iki Ses tuşunun ne kadar süre birlikte basılı tutulması gerektiği. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Çalışması için her iki Ses tuşunun ne kadar süre birlikte basılı tutulması gerektiği. |
 | `WIPE_REASON` | `deadhand` | Kurtarma komutuna yazılan etiket. |
 
 `ARMED` ve `DRY_RUN` anında etkili olur. `HOLD_SECONDS` değerini mi değiştirdiniz? yeniden başlatın (daemon onu açılışta okur).

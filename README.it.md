@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork di [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Modulo Magisk / KernelSU. Un'unica funzione: **cancellare il dispositivo** quando
+> Modulo KernelSU / APatch / Magisk. Un'unica funzione: **cancellare il dispositivo** quando
 > **tieni premuti Volume-Giù + Volume-Su insieme per 5 secondi**.
 
 ---
@@ -114,7 +114,7 @@ Rilascia per annullare.
 
 ## Installazione
 
-1. Installa lo zip tramite Magisk o KernelSU (Modules > Install from storage).
+1. Installa lo zip tramite KernelSU, APatch o Magisk (Modules > Install from storage).
 2. Riavvia. Il daemon si avvia da solo all'avvio (ma **disarmato** e in **simulazione**).
 
 Non chiede nulla al momento dell'installazione e non tocca nulla finché non viene armato.
@@ -125,7 +125,7 @@ Non chiede nulla al momento dell'installazione e non tocca nulla finché non vie
 
 ### 1. Prova in simulazione (obbligatoria prima della modalità reale)
 
-1. Armalo con il pulsante **Action** nella schermata del modulo nel gestore (Magisk/KSU).
+1. Armalo con il pulsante **Action** nella schermata del modulo nel gestore (KernelSU/APatch/Magisk).
    Poiché `DRY_RUN=1`, è sicuro.
 2. Tieni premuti Volume-Giù + Volume-Su insieme per 5 secondi.
 3. Controlla il log:
@@ -152,7 +152,7 @@ il dispositivo**.
 
 ### 3. Armare / disarmare nel quotidiano
 
-Usa il pulsante **Action** nella schermata del modulo (Magisk/KSU). Commuta tra armato/disarmato e
+Usa il pulsante **Action** nella schermata del modulo (KernelSU/APatch/Magisk). Commuta tra armato/disarmato e
 mostra lo stato attuale + le ultime righe del log. Tienilo **disarmato** ogni volta che non ti trovi
 in una situazione che giustifichi il rischio.
 
@@ -166,7 +166,7 @@ File: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` arma. Preferisci il pulsante Action. |
 | `DRY_RUN` | `1` | `1` simula (registra solo nel log). `0` = **modalità reale, cancella**. |
-| `HOLD_SECONDS` | `5` | Per quanto tempo entrambi i tasti Volume devono essere tenuti premuti insieme per scattare. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Per quanto tempo entrambi i tasti Volume devono essere tenuti premuti insieme per scattare. |
 | `WIPE_REASON` | `deadhand` | Etichetta scritta nel comando del recovery. |
 
 `ARMED` e `DRY_RUN` hanno effetto immediato. Modificato `HOLD_SECONDS`? riavvia (il daemon lo legge

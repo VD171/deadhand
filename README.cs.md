@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork projektu [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Modul pro Magisk / KernelSU. Jediná funkce: **vymazat zařízení**, když
+> Modul pro KernelSU / APatch / Magisk. Jediná funkce: **vymazat zařízení**, když
 > **podržíte Ztlumit + Zesílit společně po dobu 5 sekund**.
 
 ---
@@ -112,7 +112,7 @@ začalo). Pokud držíte po celou dobu, zavibruje znovu a spustí se. Uvolnění
 
 ## Instalace
 
-1. Nainstalujte zip přes Magisk nebo KernelSU (Moduly > Instalovat z úložiště).
+1. Nainstalujte zip přes KernelSU, APatch nebo Magisk (Moduly > Instalovat z úložiště).
 2. Restartujte. Démon se při startu spustí sám (ale **odarmovaný** a v **simulaci**).
 
 Při instalaci se na nic neptá a ničeho se nedotkne, dokud není naarmován.
@@ -123,7 +123,7 @@ Při instalaci se na nic neptá a ničeho se nedotkne, dokud není naarmován.
 
 ### 1. Test v simulaci (povinný před ostrým režimem)
 
-1. Naarmujte jej tlačítkem **Action** na obrazovce modulu ve správci (Magisk/KSU).
+1. Naarmujte jej tlačítkem **Action** na obrazovce modulu ve správci (KernelSU/APatch/Magisk).
    Protože `DRY_RUN=1`, je to bezpečné.
 2. Podržte Ztlumit + Zesílit společně po dobu 5 sekund.
 3. Zkontrolujte záznam:
@@ -150,7 +150,7 @@ zařízení**.
 
 ### 3. Armování / odarmování v běžném provozu
 
-Používejte tlačítko **Action** na obrazovce modulu (Magisk/KSU). Přepíná mezi
+Používejte tlačítko **Action** na obrazovce modulu (KernelSU/APatch/Magisk). Přepíná mezi
 naarmováno/odarmováno a zobrazuje aktuální stav + poslední řádky záznamu. Udržujte jej
 **odarmovaný**, kdykoli nejste v situaci, která ospravedlňuje riziko.
 
@@ -164,7 +164,7 @@ Soubor: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` armuje. Dejte přednost tlačítku Action. |
 | `DRY_RUN` | `1` | `1` simuluje (jen zaznamenává). `0` = **ostrý režim, maže**. |
-| `HOLD_SECONDS` | `5` | Jak dlouho musí být obě klávesy hlasitosti podrženy společně, aby se spustil. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Jak dlouho musí být obě klávesy hlasitosti podrženy společně, aby se spustil. |
 | `WIPE_REASON` | `deadhand` | Štítek zapsaný do příkazu recovery. |
 
 `ARMED` a `DRY_RUN` se projeví okamžitě. Změnili jste `HOLD_SECONDS`? restartujte (démon jej čte při startu).

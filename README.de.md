@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork von [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Magisk-/KernelSU-Modul. Eine einzige Funktion: **das Gerät löschen**, wenn du
+> KernelSU-/APatch-/Magisk-Modul. Eine einzige Funktion: **das Gerät löschen**, wenn du
 > **Leiser + Lauter zusammen 5 Sekunden lang gedrückt hältst**.
 
 ---
@@ -119,7 +119,7 @@ aus. Lass los, um abzubrechen.
 
 ## Installation
 
-1. Installiere die ZIP über Magisk oder KernelSU (Module > Aus Speicher installieren).
+1. Installiere die ZIP über KernelSU, APatch oder Magisk (Module > Aus Speicher installieren).
 2. Starte neu. Der Daemon startet beim Booten von selbst (aber **entschärft** und in **Simulation**).
 
 Es fragt bei der Installation nichts ab und rührt nichts an, bis es geschärft wird.
@@ -130,7 +130,7 @@ Es fragt bei der Installation nichts ab und rührt nichts an, bis es geschärft 
 
 ### 1. In der Simulation testen (vor dem Live-Modus zwingend)
 
-1. Schärfe es mit der Schaltfläche **Action** auf dem Modulbildschirm im Manager (Magisk/KSU).
+1. Schärfe es mit der Schaltfläche **Action** auf dem Modulbildschirm im Manager (KernelSU/APatch/Magisk).
    Da `DRY_RUN=1`, ist das sicher.
 2. Halte Leiser + Lauter zusammen 5 Sekunden lang gedrückt.
 3. Prüfe das Protokoll:
@@ -158,7 +158,7 @@ Ab jetzt löscht das Halten der Kombination für HOLD_SECONDS bei **geschärftem
 
 ### 3. Täglich schärfen / entschärfen
 
-Verwende die Schaltfläche **Action** auf dem Modulbildschirm (Magisk/KSU). Sie schaltet
+Verwende die Schaltfläche **Action** auf dem Modulbildschirm (KernelSU/APatch/Magisk). Sie schaltet
 zwischen geschärft/entschärft um und zeigt den aktuellen Zustand + die letzten
 Protokollzeilen. Halte es **entschärft**, wann immer du dich nicht in einer Situation
 befindest, die das Risiko rechtfertigt.
@@ -173,7 +173,7 @@ Datei: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` schärft. Bevorzuge die Schaltfläche Action. |
 | `DRY_RUN` | `1` | `1` simuliert (protokolliert nur). `0` = **Live-Modus, löscht**. |
-| `HOLD_SECONDS` | `5` | Wie lange beide Lautstärketasten zusammen gehalten werden müssen, um auszulösen. |
+| `HOLD_SECONDS` | `5` (≥ 3) | Wie lange beide Lautstärketasten zusammen gehalten werden müssen, um auszulösen. |
 | `WIPE_REASON` | `deadhand` | In den Recovery-Befehl geschriebene Kennzeichnung. |
 
 `ARMED` und `DRY_RUN` wirken sofort. `HOLD_SECONDS` geändert? neu starten (der Daemon liest es beim Booten).

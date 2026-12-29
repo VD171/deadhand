@@ -34,7 +34,7 @@
 # deadhand
 
 > Fork of [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT).
-> Magisk / KernelSU module. One single function: **wipe the device** when you
+> KernelSU / APatch / Magisk module. One single function: **wipe the device** when you
 > **hold Volume-Down + Volume-Up together for 5 seconds**.
 
 ---
@@ -112,7 +112,7 @@ If you keep holding for the full time it vibrates again and fires. Let go to can
 
 ## Installation
 
-1. Install the zip via Magisk or KernelSU (Modules > Install from storage).
+1. Install the zip via KernelSU, APatch or Magisk (Modules > Install from storage).
 2. Reboot. The daemon starts on its own at boot (but **disarmed** and in **simulation**).
 
 It asks nothing at install time and touches nothing until it is armed.
@@ -123,7 +123,7 @@ It asks nothing at install time and touches nothing until it is armed.
 
 ### 1. Test in simulation (mandatory before live mode)
 
-1. Arm it with the **Action** button on the module screen in the manager (Magisk/KSU).
+1. Arm it with the **Action** button on the module screen in the manager (KernelSU/APatch/Magisk).
    Since `DRY_RUN=1`, this is safe.
 2. Hold Volume-Down + Volume-Up together for 5 seconds.
 3. Check the log:
@@ -150,7 +150,7 @@ device**.
 
 ### 3. Arm / disarm day to day
 
-Use the **Action** button on the module screen (Magisk/KSU). It toggles armed/disarmed and
+Use the **Action** button on the module screen (KernelSU/APatch/Magisk). It toggles armed/disarmed and
 shows the current state + the last log lines. Keep it **disarmed** whenever you are not in a
 situation that justifies the risk.
 
@@ -164,7 +164,7 @@ File: `/data/adb/deadhand/config`
 |---|---|---|
 | `ARMED` | `0` | `1` arms. Prefer the Action button. |
 | `DRY_RUN` | `1` | `1` simulates (only logs). `0` = **live mode, wipes**. |
-| `HOLD_SECONDS` | `5` | How long both Volume keys must be held together to fire. |
+| `HOLD_SECONDS` | `5` (≥ 3) | How long both Volume keys must be held together to fire. |
 | `WIPE_REASON` | `deadhand` | Label written into the recovery command. |
 
 `ARMED` and `DRY_RUN` take effect live. Changed `HOLD_SECONDS`? reboot (the daemon reads it at boot).

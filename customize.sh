@@ -33,7 +33,7 @@ ui_print ""
 ui_print "  [!] WARNING - READ CAREFULLY"
 ui_print ""
 ui_print "  This module WIPES THE DEVICE when you HOLD"
-ui_print "  Volume-Down + Volume-Up together for 5s."
+ui_print "  Volume-Down + Volume-Up together (5s by default)."
 ui_print ""
 ui_print "  The result is CATASTROPHIC and IRREVERSIBLE:"
 ui_print "  crypto-shred of the keys + factory reset."
@@ -73,5 +73,13 @@ set_perm "${MODPATH}/post-fs-data.sh" 0 0 0755
 set_perm "${MODPATH}/action.sh"       0 0 0755
 set_perm "${MODPATH}/common/functions.sh" 0 0 0755
 
-ui_print "  Installed DISARMED. Reboot to load the daemon."
+# An update keeps the existing config, so report what it says.
+state=$( STATE=/data/adb/deadhand; . "${MODPATH}/common/functions.sh"; load_cfg; echo "${ARMED}${DRY_RUN}" )
+case "${state}" in
+  10) ui_print "  [!] YOUR CONFIG WAS KEPT: ARMED and LIVE."
+      ui_print "  [!] After the reboot, holding the keys WIPES THE DEVICE." ;;
+  11) ui_print "  Your config was kept: ARMED, simulation only." ;;
+  *)  ui_print "  Installed DISARMED." ;;
+esac
+ui_print "  Reboot to load the daemon."
 ui_print ""

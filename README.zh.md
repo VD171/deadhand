@@ -34,7 +34,7 @@
 # deadhand
 
 > [nedorazrab0/abootloop](https://github.com/Magisk-Modules-Alt-Repo/abootloop) (MIT) 的复刻。
-> Magisk / KernelSU 模块。只有一个功能：当你**同时按住音量减 + 音量加 5 秒**时，
+> KernelSU / APatch / Magisk 模块。只有一个功能：当你**同时按住音量减 + 音量加 5 秒**时，
 > **清除整台设备**。
 
 ---
@@ -104,7 +104,7 @@
 
 ## 安装
 
-1. 通过 Magisk 或 KernelSU 安装该 zip（Modules > Install from storage）。
+1. 通过 KernelSU、APatch 或 Magisk 安装该 zip（Modules > Install from storage）。
 2. 重启。守护进程会在开机时自行启动（但处于**已停用**且**模拟**状态）。
 
 它在安装时不会询问任何内容，在被启用之前不会触碰任何东西。
@@ -115,7 +115,7 @@
 
 ### 1. 在模拟中测试（切换到实弹模式之前必做）
 
-1. 用管理器（Magisk/KSU）中模块界面上的 **Action** 按钮启用它。
+1. 用管理器（KernelSU/APatch/Magisk）中模块界面上的 **Action** 按钮启用它。
    由于 `DRY_RUN=1`，这是安全的。
 2. 同时按住音量减 + 音量加 5 秒。
 3. 检查日志：
@@ -140,7 +140,7 @@ su -c 'sed -i "s/^DRY_RUN=.*/DRY_RUN=0/" /data/adb/deadhand/config'
 
 ### 3. 日常的启用 / 停用
 
-使用模块界面（Magisk/KSU）上的 **Action** 按钮。它在已启用/已停用之间切换，并显示当前状态 +
+使用模块界面（KernelSU/APatch/Magisk）上的 **Action** 按钮。它在已启用/已停用之间切换，并显示当前状态 +
 最近的日志行。只要你并未处于值得冒此风险的情境，就让它保持**已停用**。
 
 ---
@@ -153,7 +153,7 @@ su -c 'sed -i "s/^DRY_RUN=.*/DRY_RUN=0/" /data/adb/deadhand/config'
 |---|---|---|
 | `ARMED` | `0` | `1` 表示启用。推荐使用 Action 按钮。 |
 | `DRY_RUN` | `1` | `1` 为模拟（只记录日志）。`0` = **实弹模式，执行清除**。 |
-| `HOLD_SECONDS` | `5` | 两个音量键必须一起按住多久才会触发。 |
+| `HOLD_SECONDS` | `5` (≥ 3) | 两个音量键必须一起按住多久才会触发。 |
 | `WIPE_REASON` | `deadhand` | 写入 recovery 命令中的标签。 |
 
 `ARMED` 和 `DRY_RUN` 即时生效。更改了 `HOLD_SECONDS`？请重启（守护进程在开机时读取它）。
